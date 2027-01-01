@@ -4,6 +4,12 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag"
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -13,10 +19,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.tag || github.ref }}
       - name: Install build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y debhelper dh-python gettext pybuild-plugin-pyproject python3-all python3-setuptools python3-wheel
+          sudo apt-get install -y build-essential debhelper dh-python gettext pybuild-plugin-pyproject python3-all python3-setuptools python3-wheel
       - name: Test and build DEB
         run: |
           ./scripts/compile-translations.sh
@@ -36,6 +44,8 @@ jobs:
       - name: Install build dependencies
         run: dnf install -y git rpm-build rpmdevtools rsync tar gzip gettext desktop-file-utils python3-devel python3-setuptools python3-wheel pyproject-rpm-macros
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.tag || github.ref }}
       - name: Test and build RPM
         run: |
           ./scripts/compile-translations.sh
@@ -62,4 +72,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh release create "$GITHUB_REF_NAME" artifacts/* --verify-tag --generate-notes
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+        run: gh release create "$RELEASE_TAG" artifacts/* --verify-tag --generate-notes
