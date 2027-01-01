@@ -1,9 +1,9 @@
 Name:           signal-lantern
-Version:        0.1.0
+Version:        0.1.1
 Release:        1%{?dist}
 Summary:        GTK desktop helper that explains common Linux system problems
 License:        MIT
-URL:            https://github.com/openclaw/signal-lantern
+URL:            https://github.com/yeager/signal-lantern
 Source0:        %{name}-%{version}.tar.gz
 
 BuildArch:      noarch

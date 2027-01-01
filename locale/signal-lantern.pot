@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-07 19:45+0200\n"
+"POT-Creation-Date: 2027-01-01 16:54+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,178 +17,814 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:96
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:101
 msgid "Diagnostics copied to the clipboard."
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:108
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:114
 msgid "Autostart enabled."
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:116
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:122
 msgid "Autostart disabled."
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:147
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:358
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:146
+msgid "The health check failed. Please try again."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:175
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:386
 msgid "New issues"
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:149
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:360
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:177
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:388
 msgid "Resolved issues"
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:191
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:294
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:219
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:322
 msgid "Signal Lantern"
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:198
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:226
 msgid "Check again now"
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:199
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:227
 msgid "Run all health checks immediately"
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:224
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:252
 msgid "System health summary"
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:224
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:252
 msgid "Current system health and the most important active problems."
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:248
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:276
 msgid "Changes since last check"
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:259
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:287
 msgid "Overview"
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:260
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:288
 msgid ""
 "Beginner-friendly issue explanations with advanced details when you want "
 "them."
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:267
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:295
 msgid "Active issues"
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:267
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:295
 msgid "Problem cards with plain-language explanations and suggested fixes."
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:276
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:304
 msgid "System details"
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:277
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:305
 msgid "Quick health strip for advanced users."
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:285
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:313
 msgid "Unknown"
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:290
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:318
 msgid "About"
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:295
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:323
 msgid "Explains common network and system problems in plain language"
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:300
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:328
 msgid "Keyboard shortcuts"
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:301
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:329
 msgid "Ctrl+R checks again, Ctrl+Shift+C copies diagnostics"
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:305
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:333
 msgid "Start automatically after login"
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:308
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:336
 msgid "Enable"
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:310
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:338
 msgid "Disable"
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:322
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:350
 msgid "Everything looks fine"
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:324
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:352
 msgid ""
 "Signal Lantern will let you know if it spots a network or system problem."
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:327
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:355
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:635
 msgid "Critical issue detected"
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:327
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:355
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:636
 msgid "Needs attention"
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:330
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:358
 msgid "Last checked"
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:335
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:347
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:363
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:375
 msgid "No active issues"
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:348
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:376
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:632
 msgid "Your system looks healthy."
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:380
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:408
 msgid "Enabled"
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:380
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:408
 msgid "Disabled"
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:392
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:430
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:420
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:458
 msgid "What you can try"
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:421
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:449
 msgid "Severity"
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:450
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:478
 msgid "Copy diagnostics"
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:451
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:479
 msgid "Copy full diagnostic report to clipboard"
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:456
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:484
 msgid "Show technical details"
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:457
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:485
 msgid "Show technical details (press Enter or Space)"
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:470
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:498
 msgid "Seen"
 msgstr ""
 
-#: /Users/bosse/.openclaw/workspace-main/projects/signal-lantern/src/signallantern/app.py:506
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:534
 msgid "No suitable desktop helper was found for this action."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:96
+msgid "No network connection"
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:97
+msgid ""
+"Your computer does not seem to be connected to Wi-Fi or wired Ethernet right "
+"now."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:99
+msgid "Check that Wi-Fi is turned on."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:100
+msgid "Reconnect to your wireless network."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:101
+msgid "Plug in the network cable if you use wired internet."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:110
+msgid "Open network settings and reconnect to get back online."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:119
+msgid "Sign-in required on this network"
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:120
+msgid ""
+"This network likely wants you to open a browser and sign in before the "
+"internet works normally."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:122
+msgid "Open a web browser and wait a moment for a sign-in page."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:123
+msgid ""
+"If nothing appears, try visiting a simple website that starts with http://."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:124
+msgid "After signing in, run the checks again."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:133
+msgid "Open a browser and complete the network sign-in page."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:142
+msgid "Wi-Fi is turned off"
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:143
+msgid ""
+"Your computer has Wi-Fi hardware, but wireless networking is currently "
+"switched off."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:145
+msgid "Turn Wi-Fi on from the system menu or network settings."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:146
+msgid "If airplane mode is enabled, turn it off."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:147
+msgid "Run the checks again after reconnecting."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:156
+msgid "Turn Wi-Fi back on to reconnect wirelessly."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:165
+msgid "Wi-Fi hardware is blocked"
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:166
+msgid ""
+"Linux can see the Wi-Fi adapter, but the hardware itself looks switched off "
+"or blocked."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:168
+msgid "Check for a laptop Wi-Fi switch or airplane-mode key."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:169
+msgid "Turn off airplane mode in the system menu."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:170
+msgid "Restart once if the hardware switch state looks wrong."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:178
+msgid "Turn the Wi-Fi hardware back on to use wireless networking."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:187
+msgid "Wi-Fi adapter may be missing"
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:188
+msgid ""
+"Linux does not currently see a working Wi-Fi adapter, so wireless networking "
+"may need a driver or a reconnected adapter."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:190
+msgid "If you use a USB Wi-Fi adapter, unplug it and plug it in again."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:191
+msgid "Open Additional Drivers and check whether Linux offers a Wi-Fi driver."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:192
+msgid "If this is a laptop, restart once and see if Wi-Fi returns."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:201
+msgid "Linux cannot find a working Wi-Fi adapter right now."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:211
+msgid "Weak Wi-Fi signal"
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:212
+msgid ""
+"Your wireless connection is active, but the signal is weak and may cause "
+"slow speeds or dropouts."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:214
+msgid "Move closer to the router or access point."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:215
+msgid "Reduce obstacles between your device and the router."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:216
+msgid "Use Ethernet for a more stable connection if possible."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:226
+msgid "Move closer to the router or switch to a stronger connection."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:235
+msgid "Router is not responding"
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:236
+msgid ""
+"Your computer is connected to the local network, but the default gateway is "
+"not replying."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:238
+msgid "Restart the router if you can."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:239
+msgid "Reconnect to your network connection."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:240
+msgid "Try another device on the same network to compare."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:249
+msgid "Reconnect or troubleshoot the local network hardware."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:258
+msgid "DNS lookups are slow"
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:259
+msgid "The DNS server is answering, but lookups are slower than normal."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:261
+msgid "Wait a minute and try again in case the problem is temporary."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:262
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:285
+msgid "Switch DNS server in network settings if you know a better one."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:263
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:284
+msgid "Restart the network connection or router."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:272
+msgid "Name lookups are slow, so websites may feel sluggish."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:281
+msgid "DNS is failing"
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:282
+msgid "The DNS server does not appear to be answering reliably."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:286
+msgid "Try another network if websites still do not load."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:295
+msgid "Websites may fail to load until name resolution works again."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:304
+msgid "Internet connection looks slow"
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:305
+msgid ""
+"Latency to a stable public target is higher than normal, so browsing, calls, "
+"or gaming may feel sluggish."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:307
+msgid "If you are on Wi-Fi, move closer to the router or try Ethernet."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:308
+msgid "Pause downloads, cloud sync, or streaming on this network."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:309
+msgid "Run the checks again in a minute to see if the slowdown is temporary."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:319
+msgid "The internet connection looks slow right now."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:328
+msgid "Connection stability is uneven"
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:329
+msgid ""
+"Latency is jumping around more than usual, which can cause choppy calls, "
+"buffering, or lag spikes."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:331
+msgid "If you are on Wi-Fi, reduce distance and interference if you can."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:332
+msgid "Pause other network-heavy activity on this connection."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:333
+msgid ""
+"If the problem keeps happening, restart the router or try another network."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:343
+msgid "The connection is unstable and latency is bouncing around."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:352
+msgid "High processor load"
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:353
+msgid ""
+"Your system has been under heavy CPU load for a while. Apps may feel slow or "
+"unresponsive."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:355
+msgid "Close apps you do not need."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:356
+msgid "Check which process is using the CPU in System Monitor."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:357
+msgid "Restart the system if the load does not drop."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:366
+msgid "Close a few heavy apps or inspect System Monitor."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:375
+msgid "System is low on memory"
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:376
+msgid "Available memory is running low. Apps may freeze or swap heavily."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:378
+msgid "Close large apps or browser tabs you do not need."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:379
+msgid "Restart heavy apps that may be leaking memory."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:380
+msgid "Reboot if memory pressure stays high."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:390
+msgid "Close a few large apps to keep the system responsive."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:399
+msgid "Disk space is running low"
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:400
+msgid ""
+"Your main disk is almost full. Downloads, updates, and apps may start "
+"failing."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:402
+msgid "Delete large files you no longer need."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:403
+msgid "Empty the trash."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:404
+msgid "Move files to external or cloud storage."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:414
+msgid "Free some space so updates and downloads do not fail."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:423
+msgid "A restart is required"
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:424
+msgid ""
+"Linux has pending updates or driver changes that will not fully apply until "
+"you restart the computer."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:426
+msgid "Save your work and restart the computer when convenient."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:427
+msgid "After restarting, run the checks again."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:428
+msgid "If a device still does not work, check updates or Additional Drivers."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:434
+msgid "Restart the computer to finish applying updates or driver changes."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:443
+msgid "Battery is running low"
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:444
+msgid ""
+"Your computer is on battery power and may shut down soon if you do not plug "
+"it in."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:446
+msgid "Plug in the charger as soon as you can."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:447
+msgid "Save your work in case the battery runs out."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:448
+msgid ""
+"Lower screen brightness or close heavy apps to stretch the battery a bit "
+"longer."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:456
+msgid "Plug in the charger soon to avoid an unexpected shutdown."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:465
+msgid "System disk is read-only"
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:466
+msgid ""
+"Linux mounted the main filesystem as read-only, so saving files, updates, or "
+"app changes may fail."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:468
+msgid "Save any work you still can to another location."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:469
+msgid "Restart the computer and check whether the disk becomes writable again."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:470
+msgid ""
+"If the problem returns, check the disk for errors or ask for technical help."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:477
+msgid "The main filesystem is read-only and may block saving or updates."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:486
+msgid "Boot partition is almost full"
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:487
+msgid ""
+"The small boot partition is nearly full, so kernel or system updates may "
+"fail."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:489
+msgid "Install any pending updates fully, then restart the computer."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:490
+msgid "Remove old kernels or packages only if you know how, or ask for help."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:491
+msgid "If updates keep failing, check disk usage in /boot specifically."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:498
+msgid "The boot partition is nearly full and updates may fail."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:507
+msgid "Sound service is not responding"
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:508
+msgid ""
+"Linux audio services are not responding, so speakers and microphones may "
+"stop working until the sound stack comes back."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:510
+msgid ""
+"Log out and back in, or restart the computer if sound disappeared suddenly."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:511
+msgid ""
+"If you know how, restart PipeWire or PulseAudio from system settings or a "
+"terminal."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:512
+msgid ""
+"Check whether another app is holding the sound device in a broken state."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:519
+msgid "The Linux sound service is not responding."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:528
+msgid "No sound output device found"
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:529
+msgid ""
+"Linux cannot currently find any speaker, headset, or other playback device."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:531
+msgid ""
+"Make sure speakers, headphones, or HDMI audio are connected and powered on."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:532
+msgid "Open sound settings and check whether the output device appears there."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:533
+msgid ""
+"If audio hardware vanished after an update, restart the computer and check "
+"again."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:540
+msgid "No sound output device is available."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:549
+msgid "No microphone found"
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:550
+msgid "Linux cannot currently find any microphone or other recording device."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:552
+msgid "Reconnect the microphone, headset, or USB audio device if you use one."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:553
+msgid "Open sound settings and check whether an input device appears there."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:554
+msgid ""
+"If the microphone disappeared after docking or undocking, restart audio apps "
+"and try again."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:561
+msgid "No microphone or recording device is available."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:570
+msgid "Sound output is muted"
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:571
+msgid ""
+"The current playback device is muted, so apps may look fine but still make "
+"no sound."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:573
+msgid "Unmute sound from the system menu or sound settings."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:574
+msgid "Check that the correct output device is selected."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:575
+msgid "Raise the output volume if it is still set extremely low."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:582
+msgid "Sound output is muted."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:590
+msgid "Sound volume is set to zero"
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:591
+msgid "The playback device is active, but the output volume is currently zero."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:593
+msgid "Raise the volume from the system menu or sound settings."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:594
+msgid "Check the app itself is not muted separately."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:595
+msgid "Verify the correct output device is selected."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:602
+msgid "The active sound output volume is set to zero."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:611
+msgid "Microphone is muted"
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:612
+msgid ""
+"The current recording device is muted, so calls or recordings may not hear "
+"you."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:614
+msgid "Unmute the microphone in the system sound settings."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:615
+msgid "Check whether your headset or keyboard has a hardware mute switch."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:616
+msgid "Test the microphone again after unmuting it."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:623
+msgid "The microphone is muted."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:635
+msgid "Multiple issues need attention, including critical issues."
+msgstr ""
+
+#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:636
+msgid "Multiple issues need attention."
 msgstr ""

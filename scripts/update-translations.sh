@@ -11,6 +11,7 @@ xgettext \
   --from-code=UTF-8 \
   --language=Python \
   --keyword=_ \
+  --keyword=N_ \
   --output="$POT" \
   "$ROOT/src/signallantern/app.py" \
   "$ROOT/src/signallantern/checks.py"

@@ -3,8 +3,8 @@ from __future__ import annotations
 import os
 import re
 import shutil
-import socket
 import subprocess
+import sys
 import time
 import urllib.error
 import urllib.request
@@ -27,6 +27,11 @@ LATENCY_SAMPLE_WINDOW = 6
 WIFI_WEAK_DBM = -72
 CAPTIVE_PORTAL_PROBE_URL = "http://connectivitycheck.gstatic.com/generate_204"
 CAPTIVE_PORTAL_SUCCESS_HTTP = 204
+
+
+def N_(text: str) -> str:
+    """Mark a message for gettext extraction without translating it here."""
+    return text
 
 
 @dataclass
@@ -88,12 +93,12 @@ class HealthEngine:
                 Issue(
                     key="network_disconnected",
                     severity=Severity.CRITICAL,
-                    title="No network connection",
-                    meaning="Your computer does not seem to be connected to Wi-Fi or wired Ethernet right now.",
+                    title=N_("No network connection"),
+                    meaning=N_("Your computer does not seem to be connected to Wi-Fi or wired Ethernet right now."),
                     suggestions=[
-                        "Check that Wi-Fi is turned on.",
-                        "Reconnect to your wireless network.",
-                        "Plug in the network cable if you use wired internet.",
+                        N_("Check that Wi-Fi is turned on."),
+                        N_("Reconnect to your wireless network."),
+                        N_("Plug in the network cable if you use wired internet."),
                     ],
                     details={
                         "active_interface": network.get("active_interface") or "none",
@@ -102,7 +107,7 @@ class HealthEngine:
                     },
                     source="network",
                     action="network-settings",
-                    notification_body="Open network settings and reconnect to get back online.",
+                    notification_body=N_("Open network settings and reconnect to get back online."),
                 )
             )
 
@@ -111,12 +116,12 @@ class HealthEngine:
                 Issue(
                     key="captive_portal",
                     severity=Severity.WARNING,
-                    title="Sign-in required on this network",
-                    meaning="This network likely wants you to open a browser and sign in before the internet works normally.",
+                    title=N_("Sign-in required on this network"),
+                    meaning=N_("This network likely wants you to open a browser and sign in before the internet works normally."),
                     suggestions=[
-                        "Open a web browser and wait a moment for a sign-in page.",
-                        "If nothing appears, try visiting a simple website that starts with http://.",
-                        "After signing in, run the checks again.",
+                        N_("Open a web browser and wait a moment for a sign-in page."),
+                        N_("If nothing appears, try visiting a simple website that starts with http://."),
+                        N_("After signing in, run the checks again."),
                     ],
                     details={
                         "connectivity": network.get("connectivity") or "unknown",
@@ -125,7 +130,7 @@ class HealthEngine:
                     },
                     source="network",
                     action="network-settings",
-                    notification_body="Open a browser and complete the network sign-in page.",
+                    notification_body=N_("Open a browser and complete the network sign-in page."),
                 )
             )
 
@@ -134,12 +139,12 @@ class HealthEngine:
                 Issue(
                     key="wifi_disabled",
                     severity=Severity.WARNING,
-                    title="Wi-Fi is turned off",
-                    meaning="Your computer has Wi-Fi hardware, but wireless networking is currently switched off.",
+                    title=N_("Wi-Fi is turned off"),
+                    meaning=N_("Your computer has Wi-Fi hardware, but wireless networking is currently switched off."),
                     suggestions=[
-                        "Turn Wi-Fi on from the system menu or network settings.",
-                        "If airplane mode is enabled, turn it off.",
-                        "Run the checks again after reconnecting.",
+                        N_("Turn Wi-Fi on from the system menu or network settings."),
+                        N_("If airplane mode is enabled, turn it off."),
+                        N_("Run the checks again after reconnecting."),
                     ],
                     details={
                         "wifi_hardware": network.get("wifi_hardware") or "unknown",
@@ -148,7 +153,7 @@ class HealthEngine:
                     },
                     source="network",
                     action="network-settings",
-                    notification_body="Turn Wi-Fi back on to reconnect wirelessly.",
+                    notification_body=N_("Turn Wi-Fi back on to reconnect wirelessly."),
                 )
             )
 
@@ -157,12 +162,12 @@ class HealthEngine:
                 Issue(
                     key="wifi_hardware_blocked",
                     severity=Severity.WARNING,
-                    title="Wi-Fi hardware is blocked",
-                    meaning="Linux can see the Wi-Fi adapter, but the hardware itself looks switched off or blocked.",
+                    title=N_("Wi-Fi hardware is blocked"),
+                    meaning=N_("Linux can see the Wi-Fi adapter, but the hardware itself looks switched off or blocked."),
                     suggestions=[
-                        "Check for a laptop Wi-Fi switch or airplane-mode key.",
-                        "Turn off airplane mode in the system menu.",
-                        "Restart once if the hardware switch state looks wrong.",
+                        N_("Check for a laptop Wi-Fi switch or airplane-mode key."),
+                        N_("Turn off airplane mode in the system menu."),
+                        N_("Restart once if the hardware switch state looks wrong."),
                     ],
                     details={
                         "wifi_hardware": network.get("wifi_hardware") or "unknown",
@@ -170,7 +175,7 @@ class HealthEngine:
                     },
                     source="network",
                     action="network-settings",
-                    notification_body="Turn the Wi-Fi hardware back on to use wireless networking.",
+                    notification_body=N_("Turn the Wi-Fi hardware back on to use wireless networking."),
                 )
             )
 
@@ -179,12 +184,12 @@ class HealthEngine:
                 Issue(
                     key="wifi_adapter_missing",
                     severity=Severity.WARNING,
-                    title="Wi-Fi adapter may be missing",
-                    meaning="Linux does not currently see a working Wi-Fi adapter, so wireless networking may need a driver or a reconnected adapter.",
+                    title=N_("Wi-Fi adapter may be missing"),
+                    meaning=N_("Linux does not currently see a working Wi-Fi adapter, so wireless networking may need a driver or a reconnected adapter."),
                     suggestions=[
-                        "If you use a USB Wi-Fi adapter, unplug it and plug it in again.",
-                        "Open Additional Drivers and check whether Linux offers a Wi-Fi driver.",
-                        "If this is a laptop, restart once and see if Wi-Fi returns.",
+                        N_("If you use a USB Wi-Fi adapter, unplug it and plug it in again."),
+                        N_("Open Additional Drivers and check whether Linux offers a Wi-Fi driver."),
+                        N_("If this is a laptop, restart once and see if Wi-Fi returns."),
                     ],
                     details={
                         "wifi_hardware": network.get("wifi_hardware") or "unknown",
@@ -193,7 +198,7 @@ class HealthEngine:
                     },
                     source="network",
                     action="network-settings",
-                    notification_body="Linux cannot find a working Wi-Fi adapter right now.",
+                    notification_body=N_("Linux cannot find a working Wi-Fi adapter right now."),
                 )
             )
 
@@ -203,12 +208,12 @@ class HealthEngine:
                 Issue(
                     key="weak_wifi",
                     severity=Severity.WARNING,
-                    title="Weak Wi-Fi signal",
-                    meaning="Your wireless connection is active, but the signal is weak and may cause slow speeds or dropouts.",
+                    title=N_("Weak Wi-Fi signal"),
+                    meaning=N_("Your wireless connection is active, but the signal is weak and may cause slow speeds or dropouts."),
                     suggestions=[
-                        "Move closer to the router or access point.",
-                        "Reduce obstacles between your device and the router.",
-                        "Use Ethernet for a more stable connection if possible.",
+                        N_("Move closer to the router or access point."),
+                        N_("Reduce obstacles between your device and the router."),
+                        N_("Use Ethernet for a more stable connection if possible."),
                     ],
                     details={
                         "ssid": network.get("wifi_ssid") or "unknown",
@@ -218,7 +223,7 @@ class HealthEngine:
                     },
                     source="network",
                     action="network-settings",
-                    notification_body="Move closer to the router or switch to a stronger connection.",
+                    notification_body=N_("Move closer to the router or switch to a stronger connection."),
                 )
             )
 
@@ -227,12 +232,12 @@ class HealthEngine:
                 Issue(
                     key="gateway_unreachable",
                     severity=Severity.CRITICAL,
-                    title="Router is not responding",
-                    meaning="Your computer is connected to the local network, but the default gateway is not replying.",
+                    title=N_("Router is not responding"),
+                    meaning=N_("Your computer is connected to the local network, but the default gateway is not replying."),
                     suggestions=[
-                        "Restart the router if you can.",
-                        "Reconnect to your network connection.",
-                        "Try another device on the same network to compare.",
+                        N_("Restart the router if you can."),
+                        N_("Reconnect to your network connection."),
+                        N_("Try another device on the same network to compare."),
                     ],
                     details={
                         "gateway": network.get("gateway"),
@@ -241,7 +246,7 @@ class HealthEngine:
                     },
                     source="network",
                     action="network-settings",
-                    notification_body="Reconnect or troubleshoot the local network hardware.",
+                    notification_body=N_("Reconnect or troubleshoot the local network hardware."),
                 )
             )
 
@@ -250,12 +255,12 @@ class HealthEngine:
                 Issue(
                     key="dns_slow",
                     severity=Severity.WARNING,
-                    title="DNS lookups are slow",
-                    meaning="The DNS server is answering, but lookups are slower than normal.",
+                    title=N_("DNS lookups are slow"),
+                    meaning=N_("The DNS server is answering, but lookups are slower than normal."),
                     suggestions=[
-                        "Wait a minute and try again in case the problem is temporary.",
-                        "Switch DNS server in network settings if you know a better one.",
-                        "Restart the network connection or router.",
+                        N_("Wait a minute and try again in case the problem is temporary."),
+                        N_("Switch DNS server in network settings if you know a better one."),
+                        N_("Restart the network connection or router."),
                     ],
                     details={
                         "resolver": dns.get("resolver") or "system-default",
@@ -264,7 +269,7 @@ class HealthEngine:
                     },
                     source="dns",
                     action="network-settings",
-                    notification_body="Name lookups are slow, so websites may feel sluggish.",
+                    notification_body=N_("Name lookups are slow, so websites may feel sluggish."),
                 )
             )
 
@@ -273,12 +278,12 @@ class HealthEngine:
                 Issue(
                     key="dns_failed",
                     severity=Severity.CRITICAL,
-                    title="DNS is failing",
-                    meaning="The DNS server does not appear to be answering reliably.",
+                    title=N_("DNS is failing"),
+                    meaning=N_("The DNS server does not appear to be answering reliably."),
                     suggestions=[
-                        "Restart the network connection or router.",
-                        "Switch DNS server in network settings if you know a better one.",
-                        "Try another network if websites still do not load.",
+                        N_("Restart the network connection or router."),
+                        N_("Switch DNS server in network settings if you know a better one."),
+                        N_("Try another network if websites still do not load."),
                     ],
                     details={
                         "resolver": dns.get("resolver") or "system-default",
@@ -287,7 +292,7 @@ class HealthEngine:
                     },
                     source="dns",
                     action="network-settings",
-                    notification_body="Websites may fail to load until name resolution works again.",
+                    notification_body=N_("Websites may fail to load until name resolution works again."),
                 )
             )
 
@@ -296,12 +301,12 @@ class HealthEngine:
                 Issue(
                     key="internet_latency_high",
                     severity=Severity.WARNING,
-                    title="Internet connection looks slow",
-                    meaning="Latency to a stable public target is higher than normal, so browsing, calls, or gaming may feel sluggish.",
+                    title=N_("Internet connection looks slow"),
+                    meaning=N_("Latency to a stable public target is higher than normal, so browsing, calls, or gaming may feel sluggish."),
                     suggestions=[
-                        "If you are on Wi-Fi, move closer to the router or try Ethernet.",
-                        "Pause downloads, cloud sync, or streaming on this network.",
-                        "Run the checks again in a minute to see if the slowdown is temporary.",
+                        N_("If you are on Wi-Fi, move closer to the router or try Ethernet."),
+                        N_("Pause downloads, cloud sync, or streaming on this network."),
+                        N_("Run the checks again in a minute to see if the slowdown is temporary."),
                     ],
                     details={
                         "target": dns.get("public_target") or "unknown",
@@ -311,7 +316,7 @@ class HealthEngine:
                     },
                     source="dns",
                     action="network-settings",
-                    notification_body="The internet connection looks slow right now.",
+                    notification_body=N_("The internet connection looks slow right now."),
                 )
             )
 
@@ -320,12 +325,12 @@ class HealthEngine:
                 Issue(
                     key="internet_jitter_high",
                     severity=Severity.WARNING,
-                    title="Connection stability is uneven",
-                    meaning="Latency is jumping around more than usual, which can cause choppy calls, buffering, or lag spikes.",
+                    title=N_("Connection stability is uneven"),
+                    meaning=N_("Latency is jumping around more than usual, which can cause choppy calls, buffering, or lag spikes."),
                     suggestions=[
-                        "If you are on Wi-Fi, reduce distance and interference if you can.",
-                        "Pause other network-heavy activity on this connection.",
-                        "If the problem keeps happening, restart the router or try another network.",
+                        N_("If you are on Wi-Fi, reduce distance and interference if you can."),
+                        N_("Pause other network-heavy activity on this connection."),
+                        N_("If the problem keeps happening, restart the router or try another network."),
                     ],
                     details={
                         "target": dns.get("public_target") or "unknown",
@@ -335,7 +340,7 @@ class HealthEngine:
                     },
                     source="dns",
                     action="network-settings",
-                    notification_body="The connection is unstable and latency is bouncing around.",
+                    notification_body=N_("The connection is unstable and latency is bouncing around."),
                 )
             )
 
@@ -344,12 +349,12 @@ class HealthEngine:
                 Issue(
                     key="high_cpu",
                     severity=Severity.WARNING,
-                    title="High processor load",
-                    meaning="Your system has been under heavy CPU load for a while. Apps may feel slow or unresponsive.",
+                    title=N_("High processor load"),
+                    meaning=N_("Your system has been under heavy CPU load for a while. Apps may feel slow or unresponsive."),
                     suggestions=[
-                        "Close apps you do not need.",
-                        "Check which process is using the CPU in System Monitor.",
-                        "Restart the system if the load does not drop.",
+                        N_("Close apps you do not need."),
+                        N_("Check which process is using the CPU in System Monitor."),
+                        N_("Restart the system if the load does not drop."),
                     ],
                     details={
                         "usage_percent": round(cpu["usage_percent"], 1),
@@ -358,7 +363,7 @@ class HealthEngine:
                     },
                     source="cpu",
                     action="system-monitor",
-                    notification_body="Close a few heavy apps or inspect System Monitor.",
+                    notification_body=N_("Close a few heavy apps or inspect System Monitor."),
                 )
             )
 
@@ -367,12 +372,12 @@ class HealthEngine:
                 Issue(
                     key="low_memory",
                     severity=Severity.CRITICAL if memory["available_percent"] <= 5 else Severity.WARNING,
-                    title="System is low on memory",
-                    meaning="Available memory is running low. Apps may freeze or swap heavily.",
+                    title=N_("System is low on memory"),
+                    meaning=N_("Available memory is running low. Apps may freeze or swap heavily."),
                     suggestions=[
-                        "Close large apps or browser tabs you do not need.",
-                        "Restart heavy apps that may be leaking memory.",
-                        "Reboot if memory pressure stays high.",
+                        N_("Close large apps or browser tabs you do not need."),
+                        N_("Restart heavy apps that may be leaking memory."),
+                        N_("Reboot if memory pressure stays high."),
                     ],
                     details={
                         "available_percent": round(memory["available_percent"], 1),
@@ -382,7 +387,7 @@ class HealthEngine:
                     },
                     source="memory",
                     action="system-monitor",
-                    notification_body="Close a few large apps to keep the system responsive.",
+                    notification_body=N_("Close a few large apps to keep the system responsive."),
                 )
             )
 
@@ -391,12 +396,12 @@ class HealthEngine:
                 Issue(
                     key="low_disk",
                     severity=Severity.CRITICAL if disk["used_percent"] >= DISK_CRITICAL_PERCENT else Severity.WARNING,
-                    title="Disk space is running low",
-                    meaning="Your main disk is almost full. Downloads, updates, and apps may start failing.",
+                    title=N_("Disk space is running low"),
+                    meaning=N_("Your main disk is almost full. Downloads, updates, and apps may start failing."),
                     suggestions=[
-                        "Delete large files you no longer need.",
-                        "Empty the trash.",
-                        "Move files to external or cloud storage.",
+                        N_("Delete large files you no longer need."),
+                        N_("Empty the trash."),
+                        N_("Move files to external or cloud storage."),
                     ],
                     details={
                         "mount": disk["mount"],
@@ -406,7 +411,7 @@ class HealthEngine:
                     },
                     source="disk",
                     action="disk-usage",
-                    notification_body="Free some space so updates and downloads do not fail.",
+                    notification_body=N_("Free some space so updates and downloads do not fail."),
                 )
             )
 
@@ -415,18 +420,18 @@ class HealthEngine:
                 Issue(
                     key="reboot_required",
                     severity=Severity.WARNING,
-                    title="A restart is required",
-                    meaning="Linux has pending updates or driver changes that will not fully apply until you restart the computer.",
+                    title=N_("A restart is required"),
+                    meaning=N_("Linux has pending updates or driver changes that will not fully apply until you restart the computer."),
                     suggestions=[
-                        "Save your work and restart the computer when convenient.",
-                        "After restarting, run the checks again.",
-                        "If a device still does not work, check updates or Additional Drivers.",
+                        N_("Save your work and restart the computer when convenient."),
+                        N_("After restarting, run the checks again."),
+                        N_("If a device still does not work, check updates or Additional Drivers."),
                     ],
                     details={
                         "reason": reboot.get("reason") or "system updates or driver changes",
                     },
                     source="system",
-                    notification_body="Restart the computer to finish applying updates or driver changes.",
+                    notification_body=N_("Restart the computer to finish applying updates or driver changes."),
                 )
             )
 
@@ -435,12 +440,12 @@ class HealthEngine:
                 Issue(
                     key="battery_low",
                     severity=Severity.CRITICAL if battery["percent"] <= 8 else Severity.WARNING,
-                    title="Battery is running low",
-                    meaning="Your computer is on battery power and may shut down soon if you do not plug it in.",
+                    title=N_("Battery is running low"),
+                    meaning=N_("Your computer is on battery power and may shut down soon if you do not plug it in."),
                     suggestions=[
-                        "Plug in the charger as soon as you can.",
-                        "Save your work in case the battery runs out.",
-                        "Lower screen brightness or close heavy apps to stretch the battery a bit longer.",
+                        N_("Plug in the charger as soon as you can."),
+                        N_("Save your work in case the battery runs out."),
+                        N_("Lower screen brightness or close heavy apps to stretch the battery a bit longer."),
                     ],
                     details={
                         "battery_percent": battery.get("percent"),
@@ -448,7 +453,7 @@ class HealthEngine:
                         "status": battery.get("status") or "unknown",
                     },
                     source="power",
-                    notification_body="Plug in the charger soon to avoid an unexpected shutdown.",
+                    notification_body=N_("Plug in the charger soon to avoid an unexpected shutdown."),
                 )
             )
 
@@ -457,19 +462,19 @@ class HealthEngine:
                 Issue(
                     key="root_read_only",
                     severity=Severity.CRITICAL,
-                    title="System disk is read-only",
-                    meaning="Linux mounted the main filesystem as read-only, so saving files, updates, or app changes may fail.",
+                    title=N_("System disk is read-only"),
+                    meaning=N_("Linux mounted the main filesystem as read-only, so saving files, updates, or app changes may fail."),
                     suggestions=[
-                        "Save any work you still can to another location.",
-                        "Restart the computer and check whether the disk becomes writable again.",
-                        "If the problem returns, check the disk for errors or ask for technical help.",
+                        N_("Save any work you still can to another location."),
+                        N_("Restart the computer and check whether the disk becomes writable again."),
+                        N_("If the problem returns, check the disk for errors or ask for technical help."),
                     ],
                     details={
                         "mount": storage.get("root_mount") or "/",
                         "mode": "read-only",
                     },
                     source="storage",
-                    notification_body="The main filesystem is read-only and may block saving or updates.",
+                    notification_body=N_("The main filesystem is read-only and may block saving or updates."),
                 )
             )
 
@@ -478,19 +483,19 @@ class HealthEngine:
                 Issue(
                     key="boot_partition_low",
                     severity=Severity.WARNING,
-                    title="Boot partition is almost full",
-                    meaning="The small boot partition is nearly full, so kernel or system updates may fail.",
+                    title=N_("Boot partition is almost full"),
+                    meaning=N_("The small boot partition is nearly full, so kernel or system updates may fail."),
                     suggestions=[
-                        "Install any pending updates fully, then restart the computer.",
-                        "Remove old kernels or packages only if you know how, or ask for help.",
-                        "If updates keep failing, check disk usage in /boot specifically.",
+                        N_("Install any pending updates fully, then restart the computer."),
+                        N_("Remove old kernels or packages only if you know how, or ask for help."),
+                        N_("If updates keep failing, check disk usage in /boot specifically."),
                     ],
                     details={
                         "mount": storage.get("boot_mount") or "/boot",
                         "used_percent": storage.get("boot_used_percent"),
                     },
                     source="storage",
-                    notification_body="The boot partition is nearly full and updates may fail.",
+                    notification_body=N_("The boot partition is nearly full and updates may fail."),
                 )
             )
 
@@ -499,19 +504,19 @@ class HealthEngine:
                 Issue(
                     key="audio_server_down",
                     severity=Severity.WARNING,
-                    title="Sound service is not responding",
-                    meaning="Linux audio services are not responding, so speakers and microphones may stop working until the sound stack comes back.",
+                    title=N_("Sound service is not responding"),
+                    meaning=N_("Linux audio services are not responding, so speakers and microphones may stop working until the sound stack comes back."),
                     suggestions=[
-                        "Log out and back in, or restart the computer if sound disappeared suddenly.",
-                        "If you know how, restart PipeWire or PulseAudio from system settings or a terminal.",
-                        "Check whether another app is holding the sound device in a broken state.",
+                        N_("Log out and back in, or restart the computer if sound disappeared suddenly."),
+                        N_("If you know how, restart PipeWire or PulseAudio from system settings or a terminal."),
+                        N_("Check whether another app is holding the sound device in a broken state."),
                     ],
                     details={
                         "backend": audio.get("backend") or "unknown",
                         "error": audio.get("error") or "no response",
                     },
                     source="audio",
-                    notification_body="The Linux sound service is not responding.",
+                    notification_body=N_("The Linux sound service is not responding."),
                 )
             )
 
@@ -520,19 +525,19 @@ class HealthEngine:
                 Issue(
                     key="audio_output_missing",
                     severity=Severity.WARNING,
-                    title="No sound output device found",
-                    meaning="Linux cannot currently find any speaker, headset, or other playback device.",
+                    title=N_("No sound output device found"),
+                    meaning=N_("Linux cannot currently find any speaker, headset, or other playback device."),
                     suggestions=[
-                        "Make sure speakers, headphones, or HDMI audio are connected and powered on.",
-                        "Open sound settings and check whether the output device appears there.",
-                        "If audio hardware vanished after an update, restart the computer and check again.",
+                        N_("Make sure speakers, headphones, or HDMI audio are connected and powered on."),
+                        N_("Open sound settings and check whether the output device appears there."),
+                        N_("If audio hardware vanished after an update, restart the computer and check again."),
                     ],
                     details={
                         "backend": audio.get("backend") or "unknown",
                         "default_sink": audio.get("default_sink") or "none",
                     },
                     source="audio",
-                    notification_body="No sound output device is available.",
+                    notification_body=N_("No sound output device is available."),
                 )
             )
 
@@ -541,19 +546,19 @@ class HealthEngine:
                 Issue(
                     key="audio_input_missing",
                     severity=Severity.WARNING,
-                    title="No microphone found",
-                    meaning="Linux cannot currently find any microphone or other recording device.",
+                    title=N_("No microphone found"),
+                    meaning=N_("Linux cannot currently find any microphone or other recording device."),
                     suggestions=[
-                        "Reconnect the microphone, headset, or USB audio device if you use one.",
-                        "Open sound settings and check whether an input device appears there.",
-                        "If the microphone disappeared after docking or undocking, restart audio apps and try again.",
+                        N_("Reconnect the microphone, headset, or USB audio device if you use one."),
+                        N_("Open sound settings and check whether an input device appears there."),
+                        N_("If the microphone disappeared after docking or undocking, restart audio apps and try again."),
                     ],
                     details={
                         "backend": audio.get("backend") or "unknown",
                         "default_source": audio.get("default_source") or "none",
                     },
                     source="audio",
-                    notification_body="No microphone or recording device is available.",
+                    notification_body=N_("No microphone or recording device is available."),
                 )
             )
 
@@ -562,19 +567,19 @@ class HealthEngine:
                 Issue(
                     key="audio_output_muted",
                     severity=Severity.WARNING,
-                    title="Sound output is muted",
-                    meaning="The current playback device is muted, so apps may look fine but still make no sound.",
+                    title=N_("Sound output is muted"),
+                    meaning=N_("The current playback device is muted, so apps may look fine but still make no sound."),
                     suggestions=[
-                        "Unmute sound from the system menu or sound settings.",
-                        "Check that the correct output device is selected.",
-                        "Raise the output volume if it is still set extremely low.",
+                        N_("Unmute sound from the system menu or sound settings."),
+                        N_("Check that the correct output device is selected."),
+                        N_("Raise the output volume if it is still set extremely low."),
                     ],
                     details={
                         "default_sink": audio.get("default_sink") or "none",
                         "output_volume_percent": audio.get("output_volume_percent"),
                     },
                     source="audio",
-                    notification_body="Sound output is muted.",
+                    notification_body=N_("Sound output is muted."),
                 )
             )
         elif audio.get("server_running") and audio.get("output_volume_percent") == 0:
@@ -582,19 +587,19 @@ class HealthEngine:
                 Issue(
                     key="audio_output_silent",
                     severity=Severity.WARNING,
-                    title="Sound volume is set to zero",
-                    meaning="The playback device is active, but the output volume is currently zero.",
+                    title=N_("Sound volume is set to zero"),
+                    meaning=N_("The playback device is active, but the output volume is currently zero."),
                     suggestions=[
-                        "Raise the volume from the system menu or sound settings.",
-                        "Check the app itself is not muted separately.",
-                        "Verify the correct output device is selected.",
+                        N_("Raise the volume from the system menu or sound settings."),
+                        N_("Check the app itself is not muted separately."),
+                        N_("Verify the correct output device is selected."),
                     ],
                     details={
                         "default_sink": audio.get("default_sink") or "none",
                         "output_volume_percent": audio.get("output_volume_percent"),
                     },
                     source="audio",
-                    notification_body="The active sound output volume is set to zero.",
+                    notification_body=N_("The active sound output volume is set to zero."),
                 )
             )
 
@@ -603,19 +608,19 @@ class HealthEngine:
                 Issue(
                     key="audio_input_muted",
                     severity=Severity.WARNING,
-                    title="Microphone is muted",
-                    meaning="The current recording device is muted, so calls or recordings may not hear you.",
+                    title=N_("Microphone is muted"),
+                    meaning=N_("The current recording device is muted, so calls or recordings may not hear you."),
                     suggestions=[
-                        "Unmute the microphone in the system sound settings.",
-                        "Check whether your headset or keyboard has a hardware mute switch.",
-                        "Test the microphone again after unmuting it.",
+                        N_("Unmute the microphone in the system sound settings."),
+                        N_("Check whether your headset or keyboard has a hardware mute switch."),
+                        N_("Test the microphone again after unmuting it."),
                     ],
                     details={
                         "default_source": audio.get("default_source") or "none",
                         "input_volume_percent": audio.get("input_volume_percent"),
                     },
                     source="audio",
-                    notification_body="The microphone is muted.",
+                    notification_body=N_("The microphone is muted."),
                 )
             )
 
@@ -624,11 +629,11 @@ class HealthEngine:
 
     def _status_line(self, issues: list[Issue]) -> str:
         if not issues:
-            return "Your system looks healthy."
+            return N_("Your system looks healthy.")
         critical_count = sum(1 for issue in issues if issue.severity == Severity.CRITICAL)
         if critical_count:
-            return "Critical issue detected" if len(issues) == 1 else f"{len(issues)} issues need attention, including {critical_count} critical."
-        return "Needs attention" if len(issues) == 1 else f"{len(issues)} issues need attention."
+            return N_("Critical issue detected") if len(issues) == 1 else N_("Multiple issues need attention, including critical issues.")
+        return N_("Needs attention") if len(issues) == 1 else N_("Multiple issues need attention.")
 
     def _metrics(self, raw: dict[str, Any]) -> dict[str, str]:
         network = raw["network"]
@@ -681,7 +686,8 @@ class HealthEngine:
             elif audio.get("output_muted"):
                 metrics["Audio"] = "Muted"
             else:
-                metrics["Audio"] = f"{audio.get('output_volume_percent', 0):.0f}%"
+                volume = audio.get("output_volume_percent")
+                metrics["Audio"] = f"{volume:.0f}%" if volume is not None else "Unknown"
         if battery.get("present") and battery.get("percent") is not None:
             suffix = "charging" if battery.get("charging") else "battery"
             metrics["Power"] = f"{battery['percent']:.0f}% {suffix}"
@@ -700,7 +706,7 @@ class HealthEngine:
         nmcli_state = self._command(["nmcli", "-t", "-f", "STATE", "general"], timeout=4)
         connectivity = self._command(["nmcli", "-t", "-f", "CONNECTIVITY", "general"], timeout=4)
         wifi_caps = self._command(["nmcli", "-t", "-f", "WIFI-HW,WIFI", "general"], timeout=4)
-        connected = bool(gateway or (nmcli_state and "connected" in nmcli_state))
+        connected = bool(gateway or (nmcli_state and nmcli_state.strip().lower().partition(" ")[0] == "connected"))
 
         wifi_device = None
         wifi_ssid = None
@@ -807,10 +813,15 @@ class HealthEngine:
         host = "example.com"
         started = time.perf_counter()
         try:
-            socket.setdefaulttimeout(2.5)
-            socket.getaddrinfo(host, 443, proto=socket.IPPROTO_TCP)
+            # libc resolver calls do not reliably honor socket timeouts.
+            # Run the lookup in a bounded subprocess without changing global state.
+            subprocess.run(
+                [sys.executable, "-c",
+                 "import socket, sys; socket.getaddrinfo(sys.argv[1], 443, proto=socket.IPPROTO_TCP)", host],
+                capture_output=True, text=True, timeout=2.5, check=True,
+            )
             latency_ms = (time.perf_counter() - started) * 1000
-        except OSError as error:
+        except (OSError, subprocess.SubprocessError) as error:
             return {
                 "success": False,
                 "latency_ms": None,
@@ -1013,6 +1024,24 @@ class HealthEngine:
         if not server_running:
             error = "audio backend returned no status"
 
+        if backend == "wpctl":
+            sink_volume = self._command(["wpctl", "get-volume", "@DEFAULT_AUDIO_SINK@"], timeout=4)
+            source_volume = self._command(["wpctl", "get-volume", "@DEFAULT_AUDIO_SOURCE@"], timeout=4)
+
+            def volume_percent(value: str | None) -> int | None:
+                match = re.search(r"Volume:\s*([0-9.]+)", value or "")
+                return round(float(match.group(1)) * 100) if match else None
+
+            return {
+                "backend_available": True, "backend": backend, "server_running": server_running,
+                "has_sinks": bool(sink_volume), "has_sources": bool(source_volume),
+                "default_sink": None, "default_source": None,
+                "output_muted": "[MUTED]" in sink_volume if sink_volume else None,
+                "input_muted": "[MUTED]" in source_volume if source_volume else None,
+                "output_volume_percent": volume_percent(sink_volume),
+                "input_volume_percent": volume_percent(source_volume), "error": error,
+            }
+
         sinks = self._command(["pactl", "list", "short", "sinks"], timeout=4) if pactl else ""
         sources = self._command(["pactl", "list", "short", "sources"], timeout=4) if pactl else ""
         default_sink = self._command(["pactl", "get-default-sink"], timeout=4) if pactl else ""
@@ -1028,8 +1057,8 @@ class HealthEngine:
             "server_running": server_running,
             "has_sinks": bool(sinks.strip()) if isinstance(sinks, str) else False,
             "has_sources": bool(sources.strip()) if isinstance(sources, str) else False,
-            "default_sink": default_sink.strip() or None,
-            "default_source": default_source.strip() or None,
+            "default_sink": (default_sink or "").strip() or None,
+            "default_source": (default_source or "").strip() or None,
             "output_muted": sink_mute.strip().endswith("yes") if sink_mute else None,
             "input_muted": source_mute.strip().endswith("yes") if source_mute else None,
             "output_volume_percent": self._extract_percent(sink_volume),
@@ -1072,9 +1101,10 @@ class HealthEngine:
                 capture_output=True,
                 text=True,
                 timeout=timeout,
+                env={**os.environ, "LC_ALL": "C"},
             )
         except (OSError, subprocess.SubprocessError):
             return None
-        if completed.returncode != 0 and not completed.stdout:
+        if completed.returncode != 0:
             return None
         return completed.stdout.strip() or completed.stderr.strip() or None

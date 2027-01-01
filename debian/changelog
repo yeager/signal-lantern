@@ -1,3 +1,12 @@
+signal-lantern (0.1.1-1) unstable; urgency=medium
+
+  * Fix network state detection and audio backend handling.
+  * Run health checks off the GTK main thread.
+  * Bound DNS lookups and complete diagnostic gettext extraction.
+  * Fix installed autostart and add regression tests.
+
+ -- Daniel Nylander <daniel@danielnylander.se>  Thu, 01 Jan 2027 17:00:00 +0000
+
 signal-lantern (0.1.0-1) unstable; urgency=medium
 
   * Initial package release.

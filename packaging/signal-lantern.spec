@@ -1,5 +1,5 @@
 Name:           signal-lantern
-Version:        0.1.0
+Version:        0.1.1
 Release:        1%{?dist}
 Summary:        GTK 4 desktop helper for common Linux system problems
 License:        MIT
@@ -67,5 +67,8 @@ PYTHONPATH=src python3 -m compileall src
 %{_datadir}/locale/*/LC_MESSAGES/signal-lantern.mo
 
 %changelog
-* Tue Apr 07 2026 Daniel Nylander <daniel@danielnylander.se> - 0.1.0-1
+* Thu Jan 01 2027 Daniel Nylander <daniel@danielnylander.se> - 0.1.1-1
+- Fix diagnostics, GTK responsiveness and translation extraction.
+
+* Tue Apr 07 2026 Daniel Nylander <daniel@danielnylander.se> - 0.1.1-1
 - Initial RPM package

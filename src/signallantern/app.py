@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+import logging
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import subprocess
 import sys
@@ -33,6 +35,9 @@ if gi is not None:
             self.i18n = get_i18n()
             self._ = self.i18n.gettext
             self.engine = HealthEngine()
+            self._executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="health-check")
+            self._refresh_pending = False
+            self._stopping = False
             self.window: SignalLanternWindow | None = None
             self.snapshot: Snapshot | None = None
             self.notification_state: dict[str, str] = {}
@@ -98,10 +103,11 @@ if gi is not None:
         def on_enable_autostart(self, *_args) -> None:
             target = self._autostart_path()
             target.parent.mkdir(parents=True, exist_ok=True)
-            source = Path(__file__).resolve().parents[2] / "data" / "io.github.signallantern.desktop"
-            text = source.read_text(encoding="utf-8")
-            if "X-GNOME-Autostart-enabled" not in text:
-                text += "\nX-GNOME-Autostart-enabled=true\n"
+            text = (
+                "[Desktop Entry]\nType=Application\nName=Signal Lantern\n"
+                "Exec=signal-lantern\nIcon=io.github.signallantern\n"
+                "Terminal=false\nX-GNOME-Autostart-enabled=true\n"
+            )
             target.write_text(text, encoding="utf-8")
             if self.window:
                 self.window.refresh_autostart_state()
@@ -122,14 +128,36 @@ if gi is not None:
             return self._autostart_path().exists()
 
         def refresh(self) -> None:
+            if self._refresh_pending or self._stopping:
+                return
+            self._refresh_pending = True
+            future = self._executor.submit(self.engine.collect)
+            future.add_done_callback(lambda result: GLib.idle_add(self._finish_refresh, result))
+
+        def _finish_refresh(self, future) -> bool:
+            self._refresh_pending = False
+            if self._stopping:
+                return False
+            try:
+                snapshot = future.result()
+            except Exception:
+                logging.exception("Health check failed")
+                if self.window:
+                    self.window.show_toast(self._("The health check failed. Please try again."))
+                return False
             previous_snapshot = self.snapshot
-            snapshot = self.engine.collect()
             self.snapshot = snapshot
             self.last_change_summary = self._summarize_changes(previous_snapshot, snapshot)
             self._announce_status_change(snapshot)
             if self.window:
                 self.window.update_snapshot(snapshot, self.last_change_summary)
             self._notify(snapshot)
+            return False
+
+        def do_shutdown(self) -> None:
+            self._stopping = True
+            self._executor.shutdown(wait=False, cancel_futures=True)
+            Adw.Application.do_shutdown(self)
 
         def _announce_status_change(self, snapshot: Snapshot) -> None:
             status_signature = (
@@ -278,7 +306,7 @@ if gi is not None:
             )
             right.append(self.metrics_group)
             self.metric_rows: dict[str, Adw.ActionRow] = {}
-            for key in ["Network", "Wi-Fi", "Gateway", "DNS", "CPU", "Memory", "Disk", "Power"]:
+            for key in ["Network", "Wi-Fi", "Gateway", "DNS", "CPU", "Memory", "Disk", "Audio", "Power"]:
                 row = Adw.ActionRow(title=self._(key))
                 row.update_property(
                     [Gtk.AccessibleProperty.LABEL],

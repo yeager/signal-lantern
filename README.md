@@ -160,7 +160,7 @@ This creates `dist/signal-lantern-appdir.tar.gz`, a lightweight appdir-style bun
 This installs build dependencies, compiles translations, and runs `dpkg-buildpackage`. The resulting `.deb` lands in the parent directory. Install it with:
 
 ```bash
-sudo dpkg -i ../signal-lantern_0.1.0-1_all.deb
+sudo dpkg -i ../signal-lantern_0.1.1-1_all.deb
 sudo apt-get install -f   # resolve any missing deps
 ```
 
@@ -173,7 +173,7 @@ sudo apt-get install -f   # resolve any missing deps
 This installs build dependencies, creates a source tarball from `git archive`, and runs `rpmbuild`. The resulting `.rpm` lands under `~/rpmbuild/RPMS/noarch/`. Install it with:
 
 ```bash
-sudo dnf install ~/rpmbuild/RPMS/noarch/signal-lantern-0.1.0-1.*.noarch.rpm
+sudo dnf install ~/rpmbuild/RPMS/noarch/signal-lantern-0.1.1-1.*.noarch.rpm
 ```
 
 ## Accessibility
