@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.signallantern</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Signal Lantern</name>
+  <summary>See what your computer is doing and fix what is wrong</summary>
+  <summary xml:lang="sv">Se vad datorn gör och rätta till det som är fel</summary>
+  <developer id="io.github.yeager">
+    <name>Daniel Nylander</name>
+  </developer>
+  <description>
+    <p>Signal Lantern watches your computer and explains problems in plain language, with practical steps you can try.</p>
+    <p xml:lang="sv">Signal Lantern övervakar datorn och förklarar problem på begriplig svenska, med praktiska steg du kan prova.</p>
+    <ul>
+      <li>Live and historical graphs of load, temperatures, disks, network and power</li>
+      <li xml:lang="sv">Grafer i realtid och historik för belastning, temperaturer, diskar, nätverk och ström</li>
+      <li>Warnings about overheating, failing disks, network trouble and full disks</li>
+      <li xml:lang="sv">Varningar om överhettning, diskar på väg att gå sönder, nätverksproblem och fulla diskar</li>
+      <li>System tray icon and a mini window</li>
+      <li xml:lang="sv">Ikon i systemfältet och ett minifönster</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.signallantern.desktop</launchable>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Overview</caption>
+      <caption xml:lang="sv">Översikt</caption>
+      <image>https://raw.githubusercontent.com/yeager/signal-lantern/main/assets/signal-lantern-screenshot.png</image>
+    </screenshot>
+  </screenshots>
+  <url type="homepage">https://github.com/yeager/signal-lantern</url>
+  <url type="bugtracker">https://github.com/yeager/signal-lantern/issues</url>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.3.0" date="2027-01-02">
+      <description>
+        <p>Disk health, failed services, updates, program history, own limits, muting, themes and a mini window.</p>
+      </description>
+    </release>
+  </releases>
+</component>

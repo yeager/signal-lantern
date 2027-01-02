@@ -1,3 +1,30 @@
+signal-lantern (0.3.0-1) unstable; urgency=medium
+
+  * Add a System page with disk health, failed services, waiting updates,
+    battery wear and power use.
+  * Click a graph to see which programs used the most at that time.
+  * Add response time, packet loss and power use to the graphs.
+  * Let the user choose warning limits and mute warnings.
+  * Add themes, including support for btop theme files.
+  * Add search, tree view and keyboard control to the process list.
+  * Add a mini window.
+  * Add a Flatpak manifest and AppStream metadata.
+
+ -- Daniel Nylander <daniel@danielnylander.se>  Sat, 02 Jan 2027 09:00:00 +0100
+
+signal-lantern (0.2.0-1) unstable; urgency=medium
+
+  * Add hardware temperatures, fan speeds and warnings about overheating.
+  * Add live graphs, history for up to a year, CSV export and an event log.
+  * Redesign the window in the style of a terminal resource monitor, with
+    processor cores, memory, disks, network and processes.
+  * Add a system tray icon with processor, memory and disk use.
+  * Start minimized after login and keep running when the window is closed.
+  * Add preferences. Complete the Swedish translation.
+  * Open the window when a notification is clicked.
+
+ -- Daniel Nylander <daniel@danielnylander.se>  Sat, 02 Jan 2027 08:00:00 +0100
+
 signal-lantern (0.1.1-1) unstable; urgency=medium
 
   * Fix network state detection and audio backend handling.

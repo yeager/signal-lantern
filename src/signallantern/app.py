@@ -2,17 +2,31 @@ from __future__ import annotations
 
 import json
 import logging
-from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
-import subprocess
 import sys
+import time
 import traceback
+from collections import deque
+from concurrent.futures import Future, ThreadPoolExecutor
+from pathlib import Path
+from typing import Any, Callable
 
-from .checks import HealthEngine
+from . import __version__, formatting, settings as settings_module, themes
+from .checks import HealthEngine, N_
+from .history import History
 from .i18n import get_i18n
+from .maintenance import Maintenance, in_flatpak
+from .sensors import HardwareSampler, Reading
 
-APP_ID = "io.github.signallantern"
+APP_ID = settings_module.APP_ID
 POLL_SECONDS = 30
+SAMPLE_SECONDS = 2
+# Nobody is watching the graphs, so save some power.
+SAMPLE_SECONDS_HIDDEN = 5
+LIVE_SECONDS = 600
+# At login the network needs a moment. Without the delay we would report it as down.
+LOGIN_DELAY_SECONDS = 25
+# How often to note which programs use the most while nobody is watching.
+PROGRAM_SCAN_SECONDS = 30
 
 try:
     import gi
@@ -20,68 +34,545 @@ try:
     gi.require_version("Gtk", "4.0")
     gi.require_version("Adw", "1")
     gi.require_version("Gio", "2.0")
-    from gi.repository import Adw, Gio, GLib, Gtk
+    gi.require_version("PangoCairo", "1.0")
+    from gi.repository import Adw, Gdk, Gio, GLib, Gtk
 except Exception:  # pragma: no cover
     gi = None
-    Adw = Gio = GLib = Gtk = None
+    Adw = Gdk = Gio = GLib = Gtk = None
 
 
 if gi is not None:
-    from .models import Issue, Severity, Snapshot
+    from .charts import SERIES_COLORS
+    from .mini import MiniWindow
+    from .models import Severity, Snapshot
+    from .tray import MenuItem, TrayIcon
+    from .window import SignalLanternWindow
 
     class SignalLanternApplication(Adw.Application):
         def __init__(self) -> None:
-            super().__init__(application_id=APP_ID, flags=Gio.ApplicationFlags.HANDLES_OPEN)
+            super().__init__(application_id=APP_ID, flags=Gio.ApplicationFlags.DEFAULT_FLAGS)
             self.i18n = get_i18n()
             self._ = self.i18n.gettext
-            self.engine = HealthEngine()
-            self._executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="health-check")
+            self.settings = settings_module.Settings.load()
+            self.sampler = HardwareSampler()
+            self.sampler.limits = self.settings.sensor_limits()
+            self.history = History(retention_days=self.settings.history_days)
+            self.engine = HealthEngine(self._hot_sensors, lambda: self.settings.limits, Maintenance())
+            self._checks = ThreadPoolExecutor(max_workers=1, thread_name_prefix="health-check")
+            # Sampling and the database share one thread, so neither needs locking.
+            self._data = ThreadPoolExecutor(max_workers=1, thread_name_prefix="measurements")
             self._refresh_pending = False
+            self._sample_pending = False
+            self._last_sample = 0.0
             self._stopping = False
+            self._started = False
+            self._start_hidden = False
+            self._activation_token: str | None = None
+            self._last_program_scan = float("-inf")
+            self._colors: Gtk.CssProvider | None = None
+            # Latest response time and packet loss, repeated in every reading until the next check.
+            self.quality: dict[str, float] = {}
             self.window: SignalLanternWindow | None = None
+            self.mini: MiniWindow | None = None
+            self.tray: TrayIcon | None = None
             self.snapshot: Snapshot | None = None
+            self.reading: Reading | None = None
+            self.live: dict[str, deque[tuple[float, float]]] = {}
+            self.known_metrics: set[str] = set()
             self.notification_state: dict[str, str] = {}
             self.last_status_signature: tuple[str, tuple[str, ...]] | None = None
             self.last_change_summary: dict[str, list[str]] = {"new": [], "resolved": []}
 
-            check_action = Gio.SimpleAction.new("check-now", None)
-            check_action.connect("activate", self.on_check_now)
-            self.add_action(check_action)
+            self.add_main_option("background", ord("b"), GLib.OptionFlags.NONE, GLib.OptionArg.NONE,
+                                 self._("Start minimized, without opening the window"), None)
+            self.add_main_option("version", 0, GLib.OptionFlags.NONE, GLib.OptionArg.NONE,
+                                 self._("Show the version and exit"), None)
+            for name, callback, keys in (
+                ("check-now", lambda: self.refresh(force=True), ["<Primary>r"]),
+                ("copy-diagnostics", self.copy_diagnostics, ["<Primary><Shift>c"]),
+                ("show-window", self.show_window, []),
+                ("hide-window", self.hide_window, []),
+                ("close-window", self._close_windows, ["<Primary>w"]),
+                ("mini-window", self.toggle_mini, ["<Primary>m"]),
+                ("search", self._search_processes, ["<Primary>f"]),
+                ("unmute-all", self.unmute_all, []),
+                ("preferences", lambda: self._with_window(SignalLanternWindow.show_preferences), ["<Primary>comma"]),
+                ("shortcuts", lambda: self._with_window(SignalLanternWindow.show_shortcuts), ["<Primary>question"]),
+                ("about", lambda: self._with_window(SignalLanternWindow.show_about), []),
+                ("export-history", self.export_history, []),
+                ("quit", self.quit, ["<Primary>q"]),
+            ):
+                action = Gio.SimpleAction.new(name, None)
+                action.connect("activate", lambda _action, _parameter, run=callback: run())
+                self.add_action(action)
+                if keys:
+                    self.set_accels_for_action(f"app.{name}", keys)
 
-            copy_action = Gio.SimpleAction.new("copy-diagnostics", None)
-            copy_action.connect("activate", self.on_copy_diagnostics)
-            self.add_action(copy_action)
+            mute = Gio.SimpleAction.new("mute", GLib.VariantType.new("(sd)"))
+            mute.connect("activate", lambda _action, parameter: self.mute(*parameter.unpack()))
+            self.add_action(mute)
 
-            enable_autostart_action = Gio.SimpleAction.new("enable-autostart", None)
-            enable_autostart_action.connect("activate", self.on_enable_autostart)
-            self.add_action(enable_autostart_action)
+        # -- life cycle -------------------------------------------------
 
-            disable_autostart_action = Gio.SimpleAction.new("disable-autostart", None)
-            disable_autostart_action.connect("activate", self.on_disable_autostart)
-            self.add_action(disable_autostart_action)
+        def do_handle_local_options(self, options: GLib.VariantDict) -> int:
+            if options.contains("version"):
+                print(f"Signal Lantern {__version__}")
+                return 0
+            self._start_hidden = options.contains("background")
+            try:
+                self.register(None)
+            except GLib.Error as error:
+                print(error.message, file=sys.stderr)
+                return 1
+            # Already running: a background start must not pop up its window.
+            if self._start_hidden and self.get_is_remote():
+                return 0
+            return -1
 
-            self.set_accels_for_action("app.check-now", ["<Primary>r"])
-            self.set_accels_for_action("app.copy-diagnostics", ["<Primary><Shift>c"])
+        def do_startup(self) -> None:
+            Adw.Application.do_startup(self)
+            provider = Gtk.CssProvider()
+            provider.load_from_path(str(Path(__file__).with_name("style.css")))
+            display = Gdk.Display.get_default()
+            Gtk.StyleContext.add_provider_for_display(display, provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+            self._colors = Gtk.CssProvider()
+            Gtk.StyleContext.add_provider_for_display(display, self._colors, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION + 1)
+            self._apply_theme()
+            Gtk.IconTheme.get_for_display(display).add_search_path(str(Path(__file__).with_name("icons")))
+            source_icons = Path(__file__).resolve().parents[2] / "data"
+            if (source_icons / "io.github.signallantern.svg").exists():
+                Gtk.IconTheme.get_for_display(display).add_search_path(str(source_icons))
+            settings_module.migrate_autostart()
+
+        def _apply_theme(self) -> None:
+            theme = themes.select(self.settings.theme)
+            self.get_style_manager().set_color_scheme(
+                Adw.ColorScheme.FORCE_DARK if theme.dark else Adw.ColorScheme.FORCE_LIGHT)
+            legend = "".join(f".legend-dot.series-{index} {{ background: {color}; }}\n"
+                             for index, color in enumerate(SERIES_COLORS[theme.dark]))
+            self._colors.load_from_string(theme.css() + legend)
 
         def do_activate(self) -> None:
+            first = not self._started
+            hidden = first and self._start_hidden
+            if first:
+                self._started = True
+                # Keep running without a window. We always quit explicitly.
+                self.hold()
+                if self.settings.show_tray:
+                    self._start_tray()
+                self._sample()
+                GLib.timeout_add_seconds(SAMPLE_SECONDS, self._on_sample_timer)
+                GLib.timeout_add_seconds(LOGIN_DELAY_SECONDS if hidden else 0, self._start_checks)
+            if not hidden:
+                self.show_window()
+
+        def _start_checks(self) -> bool:
+            self.refresh()
+            GLib.timeout_add_seconds(POLL_SECONDS, self._on_check_timer)
+            return False
+
+        def do_shutdown(self) -> None:
+            self._stopping = True
+            if self.tray:
+                self.tray.stop()
+            self._checks.shutdown(wait=False, cancel_futures=True)
+            try:
+                self._data.submit(self.history.close)
+            finally:
+                self._data.shutdown(wait=True)
+            Adw.Application.do_shutdown(self)
+
+        def show_window(self) -> None:
             if self.window is None:
                 self.window = SignalLanternWindow(self)
+                if self.snapshot:
+                    self.window.update_snapshot(self.snapshot, self.last_change_summary)
+            if self._activation_token:
+                self.window.set_startup_id(self._activation_token)
+                self._activation_token = None
+            if self.mini:
+                self.mini.set_visible(False)
             self.window.present()
-            if self.snapshot is None:
-                self.refresh()
-                GLib.timeout_add_seconds(POLL_SECONDS, self._on_timeout)
+            self.window.refresh_page()
 
-        def _on_timeout(self) -> bool:
+        def _close_windows(self) -> None:
+            window = self.mini if self.mini and self.mini.get_visible() else self.window
+            if window and window.get_visible():
+                window.close()
+
+        def _search_processes(self) -> None:
+            self.show_window()
+            self.window.stack.set_visible_child_name("overview")
+            self.window.process_frame.start_search()
+
+        def toggle_mini(self) -> None:
+            if self.mini and self.mini.get_visible():
+                self.show_window()
+                return
+            if self.mini is None:
+                self.mini = MiniWindow(self)
+            self._update_mini()
+            self.mini.present()
+            if self.window:
+                self.window.set_visible(False)
+
+        def _update_mini(self) -> None:
+            if self.reading and self.mini:
+                issues = self.snapshot.issues if self.snapshot else []
+                state = "state-ok" if not issues else (
+                    "state-critical" if issues[0].severity == Severity.CRITICAL else "state-warning")
+                self.mini.update(self.reading, state)
+
+        @property
+        def any_window_visible(self) -> bool:
+            return any(window is not None and window.get_visible() for window in (self.window, self.mini))
+
+        def _with_window(self, show: Callable[[SignalLanternWindow], None]) -> None:
+            self.show_window()
+            show(self.window)
+
+        def hide_window(self) -> None:
+            if not self.any_window_visible or not self.tray_available:
+                return
+            for window in (self.window, self.mini):
+                if window:
+                    window.set_visible(False)
+            if not self.settings.tray_hint_shown:
+                self.settings.tray_hint_shown = True
+                self.settings.save()
+                hint = Gio.Notification.new(self._("Signal Lantern is still running"))
+                hint.set_body(self._("You find it in the system tray. Choose Quit in its menu to close it completely."))
+                hint.set_default_action("app.show-window")
+                self.send_notification("tray-hint", hint)
+
+        def on_window_close(self) -> bool:
+            """Return True when the window was hidden instead of closed."""
+            if self.settings.close_to_tray and self.tray_available:
+                self.hide_window()
+                return True
+            self.quit()
+            return False
+
+        # -- measurements -----------------------------------------------
+
+        def _run(self, work: Callable[[], Any], done: Callable[[Any], None] | None = None) -> None:
+            """Run `work` on the measurement thread and `done` with its result on the main thread."""
+            if self._stopping:
+                return
+
+            def finish(future: Future) -> bool:
+                if self._stopping:
+                    return False
+                try:
+                    result = future.result()
+                except Exception:
+                    logging.exception("Background work failed")
+                    result = None
+                if done:
+                    done(result)
+                return False
+
+            self._data.submit(work).add_done_callback(lambda future: GLib.idle_add(finish, future))
+
+        def _on_sample_timer(self) -> bool:
+            if self.any_window_visible or time.monotonic() - self._last_sample >= SAMPLE_SECONDS_HIDDEN - 0.5:
+                self._sample()
+            return True
+
+        def _sample(self) -> None:
+            if self._sample_pending:
+                return
+            self._sample_pending = True
+            self._last_sample = time.monotonic()
+
+            visible = self.window is not None and self.window.get_visible()
+
+            remember = self.settings.remember_programs
+            # Listing every process costs the most, so do it rarely when nobody is looking.
+            scan = visible or remember and time.monotonic() - self._last_program_scan >= PROGRAM_SCAN_SECONDS
+            if scan:
+                self._last_program_scan = time.monotonic()
+            quality = self.quality
+
+            def work() -> Reading:
+                reading = self.sampler.sample(processes=scan)
+                reading.values.update(quality)
+                self.history.add(reading.timestamp, reading.values)
+                if remember and reading.processes_measured:
+                    programs: dict[str, tuple[float, float]] = {}
+                    for process in reading.processes:
+                        cpu, memory = programs.get(process.name, (0.0, 0.0))
+                        programs[process.name] = cpu + process.cpu, memory + process.memory
+                    self.history.add_programs(programs)
+                return reading
+
+            self._run(work, self._on_reading)
+
+        def _on_reading(self, reading: Reading | None) -> None:
+            self._sample_pending = False
+            if reading is None:
+                return
+            self.reading = reading
+            self.known_metrics |= reading.values.keys()
+            for name, value in reading.values.items():
+                if name.startswith("temp:"):
+                    continue
+                buffer = self.live.setdefault(name, deque())
+                # The clock can jump backwards, for example when time is synced at boot.
+                if buffer and buffer[-1][0] > reading.timestamp:
+                    buffer.clear()
+                buffer.append((reading.timestamp, value))
+                while buffer[0][0] < reading.timestamp - LIVE_SECONDS:
+                    buffer.popleft()
+            if self.window and self.window.get_visible():
+                self.window.update_reading(reading)
+            if self.mini and self.mini.get_visible():
+                self._update_mini()
+            self._update_tray()
+
+        def main_temperature(self, reading: Reading) -> tuple[str, str] | None:
+            for metric, name in (("temp_cpu", N_("Processor")), ("temp_gpu", N_("Graphics")), ("temp_disk", N_("Disk"))):
+                if metric in reading.values:
+                    return metric, name
+            return None
+
+        def _hot_sensors(self) -> list[dict[str, Any]]:
+            return self.sampler.hot_sensors() if self.settings.temperature_warnings else []
+
+        def load_history(self, metrics: list[str], start: float, end: float, done: Callable[[Any], None]) -> None:
+            def work():
+                self.history.flush()
+                return self.history.query(metrics, start, end)
+
+            self._run(work, done)
+
+        def load_moment(self, metrics: list[str], start: float, end: float, done: Callable[[Any], None]) -> None:
+            def work():
+                self.history.flush()
+                _step, data = self.history.query(metrics, start, end, time.time())
+                return data, self.history.programs(start, end), self.history.events_between(start, end)
+
+            self._run(work, done)
+
+        def run_check(self, work: Callable[[], Any], done: Callable[[Any], None]) -> None:
+            """Run something slow on the health check thread."""
+            def finish(future: Future) -> bool:
+                if not self._stopping:
+                    try:
+                        done(future.result())
+                    except Exception:
+                        logging.exception("Background work failed")
+                return False
+
+            self._checks.submit(work).add_done_callback(lambda future: GLib.idle_add(finish, future))
+
+        def load_events(self, done: Callable[[Any], None]) -> None:
+            self._run(self.history.events, done)
+
+        def clear_history(self) -> None:
+            def done(_result) -> None:
+                if self.window:
+                    self.window.show_toast(self._("History deleted."))
+                    self.window.refresh_page()
+
+            self._run(self.history.clear, done)
+
+        def export_history(self) -> None:
+            self.show_window()
+            dialog = Gtk.FileDialog(title=self._("Export history"),
+                                    initial_name=f"signal-lantern-{time.strftime('%Y-%m-%d')}.csv")
+
+            def chosen(_dialog, result) -> None:
+                try:
+                    target = dialog.save_finish(result).get_path()
+                except GLib.Error:
+                    return
+                if target:
+                    self._run(lambda: self.history.export_csv(target), exported)
+
+            def exported(rows) -> None:
+                self.window.show_toast(self._("The history could not be exported.") if rows is None else self._("History exported."))
+
+            dialog.save(self.window, None, chosen)
+
+        # -- settings ---------------------------------------------------
+
+        def change_setting(self, name: str, value: Any) -> None:
+            if getattr(self.settings, name) == value:
+                return
+            setattr(self.settings, name, value)
+            self.settings.save()
+            if name == "show_tray":
+                self._start_tray() if value else self._stop_tray()
+            elif name == "history_days":
+                self._run(lambda: setattr(self.history, "retention_days", value))
+            elif name == "theme":
+                self._apply_theme()
+            elif name == "remember_programs" and not value:
+                self._run(self.history.clear_programs)
+            self._update_tray()
+            if self.window:
+                self.window.refresh_page()
+
+        def set_limit(self, name: str, value: float | None) -> None:
+            if value is None:
+                self.settings.limits.pop(name, None)
+            else:
+                self.settings.limits[name] = value
+            self.settings.save()
+            self.sampler.limits = self.settings.sensor_limits()
+            self._sample()
+
+        def mute(self, key: str, seconds: float) -> None:
+            self.settings.muted[key] = time.time() + seconds if seconds else 0.0
+            self._apply_mutes()
+
+        def unmute_all(self) -> None:
+            self.settings.muted.clear()
+            self._apply_mutes()
+
+        def _apply_mutes(self) -> None:
+            self.settings.save()
+            if not self.snapshot:
+                return
+            self.snapshot.issues += self.snapshot.muted
+            self._hide_muted(self.snapshot)
+            if self.window:
+                self.window.update_snapshot(self.snapshot, {"new": [], "resolved": []})
+            self._update_tray()
+            self._notify(self.snapshot)
+
+        def _hide_muted(self, snapshot: Snapshot) -> None:
+            now = time.time()
+            expired = [key for key, until in self.settings.muted.items() if until and until <= now]
+            for key in expired:
+                del self.settings.muted[key]
+            if expired:
+                self.settings.save()
+            order = {Severity.CRITICAL: 0, Severity.WARNING: 1, Severity.HEALTHY: 2}
+            issues = sorted(snapshot.issues, key=lambda issue: order[issue.severity])
+            snapshot.muted = [issue for issue in issues if self.settings.is_muted(issue.key, now)]
+            snapshot.issues = [issue for issue in issues if not self.settings.is_muted(issue.key, now)]
+            snapshot.status_line = self.engine.status_line(snapshot.issues)
+
+        def autostart_enabled(self) -> bool:
+            return self.settings.autostart if in_flatpak() else settings_module.autostart_enabled()
+
+        def _request_portal_autostart(self, enabled: bool) -> None:
+            """Inside Flatpak the desktop portal writes the autostart entry for us."""
+            options = {
+                "reason": GLib.Variant("s", self._("Watch the computer's health from the system tray")),
+                "autostart": GLib.Variant("b", enabled),
+                "commandline": GLib.Variant("as", ["signal-lantern", "--background"]),
+            }
+
+            def done(connection, result) -> None:
+                try:
+                    connection.call_finish(result)
+                except GLib.Error:
+                    logging.exception("The background portal failed")
+                    if self.window:
+                        self.window.show_toast(self._("Autostart could not be changed."))
+                    return
+                self.settings.autostart = enabled
+                self.settings.save()
+
+            self.get_dbus_connection().call(
+                "org.freedesktop.portal.Desktop", "/org/freedesktop/portal/desktop", "org.freedesktop.portal.Background",
+                "RequestBackground", GLib.Variant("(sa{sv})", ("", options)), None, Gio.DBusCallFlags.NONE, -1, None, done)
+
+        def set_autostart(self, enabled: bool) -> None:
+            if in_flatpak():
+                self._request_portal_autostart(enabled)
+                return
+            try:
+                settings_module.set_autostart(enabled)
+            except OSError:
+                logging.exception("Could not change autostart")
+                if self.window:
+                    self.window.show_toast(self._("Autostart could not be changed."))
+
+        # -- system tray ------------------------------------------------
+
+        @property
+        def tray_available(self) -> bool:
+            return self.tray is not None and self.tray.available
+
+        def _start_tray(self) -> None:
+            connection = self.get_dbus_connection()
+            if self.tray or connection is None:
+                return
+            self.tray = TrayIcon(connection, "Signal Lantern", self.toggle_window, self._on_tray_available, self._on_token)
+            self._update_tray()
+            self.tray.start()
+
+        def _stop_tray(self) -> None:
+            if self.tray:
+                tray, self.tray = self.tray, None
+                tray.stop()
+                # Without an icon a hidden window would be out of reach.
+                if self.window and not self.any_window_visible:
+                    self.show_window()
+
+        def _on_token(self, token: str) -> None:
+            self._activation_token = token
+
+        def _on_tray_available(self, available: bool) -> None:
+            if self.window:
+                self.window.set_tray_available(available)
+
+        def toggle_window(self) -> None:
+            if any(window and window.get_visible() and window.is_active() for window in (self.window, self.mini)):
+                self.hide_window()
+            else:
+                self.show_window()
+
+        def _update_tray(self) -> None:
+            if not self.tray:
+                return
+            values = self.reading.values if self.reading else {}
+            cpu, memory, disk = (values.get(name) for name in ("cpu", "memory", "disk"))
+            parts = [("CPU", formatting.percent(cpu)), (self._("Memory"), formatting.percent(memory)),
+                     (self._("Disk"), formatting.percent(disk))]
+            source = self.main_temperature(self.reading) if self.reading else None
+            heat = formatting.temperature(values[source[0]], self.settings.fahrenheit) if source else None
+            label = ""
+            if self.settings.tray_values:
+                shown = parts + ([("", heat)] if heat and self.settings.tray_temperature else [])
+                label = "  ".join(f"{name} {value}".strip() for name, value in shown)
+            # The guide reserves room for the widest text, so the panel does not jump around.
+            guide = "".join("8" if character.isdigit() else character for character in label).replace(" 8%", " 88%")
+            lines = [f"{name}: {value}" for name, value in parts]
+            if heat:
+                lines.append(self._("Temperature") + f": {heat}")
+            status = self._(self.snapshot.status_line) if self.snapshot else ""
+            self.tray.set_values([cpu or 0, memory or 0, disk or 0], label, guide, "\n".join(filter(None, [status, *lines])))
+
+            items = [MenuItem(1, status or self._("Checking your system…"), self.show_window), MenuItem(2, separator=True)]
+            items += [MenuItem(10 + index, line, self.show_window) for index, line in enumerate(lines)]
+            items += [
+                MenuItem(20, separator=True),
+                MenuItem(21, self._("Open Signal Lantern"), self.show_window),
+                MenuItem(26, self._("Mini window"), self.toggle_mini),
+                MenuItem(22, self._("Check again now"), lambda: self.refresh(force=True)),
+                MenuItem(23, self._("Preferences"), lambda: self._with_window(SignalLanternWindow.show_preferences)),
+                MenuItem(24, separator=True),
+                MenuItem(25, self._("Quit"), self.quit),
+            ]
+            self.tray.set_menu(items)
+
+        # -- health checks ----------------------------------------------
+
+        def _on_check_timer(self) -> bool:
             self.refresh()
             return True
 
-        def on_check_now(self, *_args) -> None:
-            self.refresh()
-
-        def on_copy_diagnostics(self, *_args) -> None:
+        def copy_diagnostics(self) -> None:
             if not self.snapshot or not self.window:
                 return
             payload = {
+                "version": __version__,
                 "checked_at": self.snapshot.checked_at,
                 "status_line": self.snapshot.status_line,
                 "metrics": self.snapshot.metrics,
@@ -94,47 +585,26 @@ if gi is not None:
                     }
                     for issue in self.snapshot.issues
                 ],
+                "muted": [issue.key for issue in self.snapshot.muted],
                 "raw": self.snapshot.raw,
             }
-            clipboard = self.window.get_clipboard()
-            clipboard.set(json.dumps(payload, indent=2, ensure_ascii=False))
+            if self.reading:
+                payload["temperatures"] = [
+                    {"sensor": f"{sensor.chip} / {sensor.label}", "celsius": round(sensor.value, 1), "limit": sensor.critical}
+                    for sensor in self.reading.temperatures
+                ]
+                payload["fans"] = [{"fan": f"{fan.chip} / {fan.label}", "rpm": fan.rpm} for fan in self.reading.fans]
+            self.window.get_clipboard().set(json.dumps(payload, indent=2, ensure_ascii=False, default=vars))
             self.window.show_toast(self._("Diagnostics copied to the clipboard."))
 
-        def on_enable_autostart(self, *_args) -> None:
-            target = self._autostart_path()
-            target.parent.mkdir(parents=True, exist_ok=True)
-            text = (
-                "[Desktop Entry]\nType=Application\nName=Signal Lantern\n"
-                "Exec=signal-lantern\nIcon=io.github.signallantern\n"
-                "Terminal=false\nX-GNOME-Autostart-enabled=true\n"
-            )
-            target.write_text(text, encoding="utf-8")
-            if self.window:
-                self.window.refresh_autostart_state()
-                self.window.show_toast(self._("Autostart enabled."))
-
-        def on_disable_autostart(self, *_args) -> None:
-            target = self._autostart_path()
-            if target.exists():
-                target.unlink()
-            if self.window:
-                self.window.refresh_autostart_state()
-                self.window.show_toast(self._("Autostart disabled."))
-
-        def _autostart_path(self) -> Path:
-            return Path(GLib.get_user_config_dir()) / "autostart" / "io.github.signallantern.desktop"
-
-        def autostart_enabled(self) -> bool:
-            return self._autostart_path().exists()
-
-        def refresh(self) -> None:
+        def refresh(self, force: bool = False) -> None:
             if self._refresh_pending or self._stopping:
                 return
             self._refresh_pending = True
-            future = self._executor.submit(self.engine.collect)
+            future = self._checks.submit(self.engine.collect, force)
             future.add_done_callback(lambda result: GLib.idle_add(self._finish_refresh, result))
 
-        def _finish_refresh(self, future) -> bool:
+        def _finish_refresh(self, future: Future) -> bool:
             self._refresh_pending = False
             if self._stopping:
                 return False
@@ -145,19 +615,25 @@ if gi is not None:
                 if self.window:
                     self.window.show_toast(self._("The health check failed. Please try again."))
                 return False
+            dns = snapshot.raw["dns"]
+            self.quality = {name: value for name, value in (
+                ("latency", dns.get("public_latency_ms")), ("loss", dns.get("loss_now"))) if value is not None}
+            if not self.settings.security_updates:
+                snapshot.issues = [issue for issue in snapshot.issues if issue.key != "security_updates"]
+            issues = [(issue.key, issue.title, issue.severity.value) for issue in snapshot.issues]
+            self._hide_muted(snapshot)
             previous_snapshot = self.snapshot
             self.snapshot = snapshot
             self.last_change_summary = self._summarize_changes(previous_snapshot, snapshot)
             self._announce_status_change(snapshot)
+            if "updates" not in snapshot.raw:
+                GLib.timeout_add(500, lambda: self.refresh() or False)
+            self._run(lambda: self.history.record_issues(issues))
             if self.window:
                 self.window.update_snapshot(snapshot, self.last_change_summary)
+            self._update_tray()
             self._notify(snapshot)
             return False
-
-        def do_shutdown(self) -> None:
-            self._stopping = True
-            self._executor.shutdown(wait=False, cancel_futures=True)
-            Adw.Application.do_shutdown(self)
 
         def _announce_status_change(self, snapshot: Snapshot) -> None:
             status_signature = (
@@ -169,7 +645,7 @@ if gi is not None:
                 return
             if self.last_status_signature == status_signature:
                 return
-            if self.window:
+            if self.window and self.window.get_visible():
                 parts = []
                 if self.last_change_summary["new"]:
                     parts.append(self._("New issues") + f": {len(self.last_change_summary['new'])}")
@@ -200,344 +676,28 @@ if gi is not None:
             for stale_key in list(self.notification_state):
                 if stale_key not in active_keys:
                     del self.notification_state[stale_key]
+                    self.withdraw_notification(stale_key)
 
             for issue in snapshot.issues:
                 state = f"{issue.severity.value}:{issue.meaning}"
                 if self.notification_state.get(issue.key) == state:
+                    continue
+                self.notification_state[issue.key] = state
+                if not self.settings.notifications:
                     continue
                 notification = Gio.Notification.new(f"Signal Lantern: {self._(issue.title)}")
                 notification.set_body(self._(issue.notification_body or issue.meaning))
                 notification.set_priority(
                     Gio.NotificationPriority.URGENT if issue.severity == Severity.CRITICAL else Gio.NotificationPriority.NORMAL
                 )
-                notification.set_default_action("app.activate")
+                notification.set_default_action("app.show-window")
                 self.send_notification(issue.key, notification)
-                self.notification_state[issue.key] = state
-
-    class SignalLanternWindow(Adw.ApplicationWindow):
-        def __init__(self, app: SignalLanternApplication) -> None:
-            super().__init__(application=app, title=app._("Signal Lantern"), default_width=1080, default_height=760)
-            self.app = app
-            self._ = app._
-            self.toast_overlay = Adw.ToastOverlay()
-            self.set_content(self.toast_overlay)
-
-            header = Adw.HeaderBar()
-            check_button = Gtk.Button(label=self._("Check again now"))
-            check_button.set_tooltip_text(self._("Run all health checks immediately"))
-            check_button.set_can_focus(True)
-            check_button.set_receives_default(True)
-            check_button.connect("clicked", lambda *_: self.app.refresh())
-            header.pack_end(check_button)
-
-            toolbar = Adw.ToolbarView()
-            toolbar.add_top_bar(header)
-            self.toast_overlay.set_child(toolbar)
-
-            split = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=18)
-            split.set_margin_top(18)
-            split.set_margin_bottom(18)
-            split.set_margin_start(18)
-            split.set_margin_end(18)
-            toolbar.set_content(split)
-
-            left = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18)
-            left.set_hexpand(True)
-            split.append(left)
-
-            self.summary_card = Adw.Bin()
-            self.summary_card.add_css_class("card")
-            self.summary_card.update_property(
-                [Gtk.AccessibleProperty.LABEL, Gtk.AccessibleProperty.DESCRIPTION],
-                [self._("System health summary"), self._("Current system health and the most important active problems.")],
-            )
-            left.append(self.summary_card)
-            summary_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-            summary_box.set_margin_top(18)
-            summary_box.set_margin_bottom(18)
-            summary_box.set_margin_start(18)
-            summary_box.set_margin_end(18)
-            self.summary_card.set_child(summary_box)
-
-            self.summary_title = Gtk.Label(xalign=0)
-            self.summary_title.add_css_class("title-2")
-            summary_box.append(self.summary_title)
-
-            self.summary_subtitle = Gtk.Label(xalign=0, wrap=True)
-            self.summary_subtitle.add_css_class("dim-label")
-            summary_box.append(self.summary_subtitle)
-
-            self.summary_checked = Gtk.Label(xalign=0)
-            self.summary_checked.add_css_class("caption")
-            summary_box.append(self.summary_checked)
-
-            self.changes_heading = Gtk.Label(xalign=0)
-            self.changes_heading.add_css_class("heading")
-            self.changes_heading.set_text(self._("Changes since last check"))
-            self.changes_heading.set_visible(False)
-            summary_box.append(self.changes_heading)
-
-            self.changes_label = Gtk.Label(xalign=0, wrap=True)
-            self.changes_label.add_css_class("caption")
-            self.changes_label.set_selectable(True)
-            self.changes_label.set_visible(False)
-            summary_box.append(self.changes_label)
-
-            issues_frame = Adw.PreferencesGroup(
-                title=self._("Overview"),
-                description=self._("Beginner-friendly issue explanations with advanced details when you want them."),
-            )
-            left.append(issues_frame)
-
-            self.issue_list = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
-            self.issue_list.update_property(
-                [Gtk.AccessibleProperty.LABEL, Gtk.AccessibleProperty.DESCRIPTION],
-                [self._("Active issues"), self._("Problem cards with plain-language explanations and suggested fixes.")],
-            )
-            issues_frame.add(self.issue_list)
-
-            right = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18)
-            right.set_size_request(360, -1)
-            split.append(right)
-
-            self.metrics_group = Adw.PreferencesGroup(
-                title=self._("System details"),
-                description=self._("Quick health strip for advanced users."),
-            )
-            right.append(self.metrics_group)
-            self.metric_rows: dict[str, Adw.ActionRow] = {}
-            for key in ["Network", "Wi-Fi", "Gateway", "DNS", "CPU", "Memory", "Disk", "Audio", "Power"]:
-                row = Adw.ActionRow(title=self._(key))
-                row.update_property(
-                    [Gtk.AccessibleProperty.LABEL],
-                    [f"{self._(key)}: {self._('Unknown')}"],
-                )
-                self.metric_rows[key] = row
-                self.metrics_group.add(row)
-
-            about_group = Adw.PreferencesGroup(title=self._("About"))
-            right.append(about_group)
-            about_group.add(
-                Adw.ActionRow(
-                    title=self._("Signal Lantern"),
-                    subtitle=self._("Explains common network and system problems in plain language"),
-                )
-            )
-            about_group.add(
-                Adw.ActionRow(
-                    title=self._("Keyboard shortcuts"),
-                    subtitle=self._("Ctrl+R checks again, Ctrl+Shift+C copies diagnostics"),
-                )
-            )
-            self.autostart_row = Adw.ActionRow(
-                title=self._("Start automatically after login"),
-                subtitle="",
-            )
-            enable_button = Gtk.Button(label=self._("Enable"))
-            enable_button.connect("clicked", lambda *_: self.app.on_enable_autostart())
-            disable_button = Gtk.Button(label=self._("Disable"))
-            disable_button.connect("clicked", lambda *_: self.app.on_disable_autostart())
-            self.autostart_row.add_suffix(enable_button)
-            self.autostart_row.add_suffix(disable_button)
-            about_group.add(self.autostart_row)
-            self.refresh_autostart_state()
-
-        def show_toast(self, message: str) -> None:
-            self.toast_overlay.add_toast(Adw.Toast.new(message))
-
-        def update_snapshot(self, snapshot: Snapshot, changes: dict[str, list[str]]) -> None:
-            if not snapshot.issues:
-                summary_text = self._("Everything looks fine")
-                self.summary_title.set_text(summary_text)
-                self.summary_subtitle.set_text(self._("Signal Lantern will let you know if it spots a network or system problem."))
-            else:
-                top = snapshot.issues[0]
-                summary_text = self._("Critical issue detected") if top.severity == Severity.CRITICAL else self._("Needs attention")
-                self.summary_title.set_text(summary_text)
-                self.summary_subtitle.set_text(self._(snapshot.status_line))
-            checked_text = f"{self._('Last checked')}: {snapshot.checked_at}"
-            self.summary_checked.set_text(checked_text)
-
-            # Update the summary card accessible label so screen readers announce changes
-            n_issues = len(snapshot.issues)
-            issue_count = f"{n_issues} {'issue' if n_issues == 1 else 'issues'}" if n_issues else self._("No active issues")
-            self.summary_card.update_property(
-                [Gtk.AccessibleProperty.LABEL, Gtk.AccessibleProperty.DESCRIPTION],
-                [f"{summary_text}. {issue_count}. {checked_text}", self._(snapshot.status_line)],
-            )
-
-            while child := self.issue_list.get_first_child():
-                self.issue_list.remove(child)
-
-            if not snapshot.issues:
-                self.issue_list.append(
-                    Adw.StatusPage(
-                        title=self._("No active issues"),
-                        description=self._("Your system looks healthy."),
-                        icon_name="emblem-ok-symbolic",
-                    )
-                )
-            else:
-                for issue in snapshot.issues:
-                    self.issue_list.append(self._issue_card(issue, snapshot.checked_at))
-
-            change_lines: list[str] = []
-            if changes["new"]:
-                change_lines.append(self._("New issues") + ": " + ", ".join(changes["new"][:4]))
-            if changes["resolved"]:
-                change_lines.append(self._("Resolved issues") + ": " + ", ".join(changes["resolved"][:4]))
-            if change_lines:
-                self.changes_heading.set_visible(True)
-                self.changes_label.set_visible(True)
-                self.changes_label.set_text("\n".join(change_lines))
-            else:
-                self.changes_heading.set_visible(False)
-                self.changes_label.set_visible(False)
-                self.changes_label.set_text("")
-
-            for key, row in self.metric_rows.items():
-                value = self._(snapshot.metrics.get(key, "Unknown"))
-                row.set_subtitle(value)
-                row.update_property(
-                    [Gtk.AccessibleProperty.LABEL],
-                    [f"{self._(key)}: {value}"],
-                )
-
-        def refresh_autostart_state(self) -> None:
-            enabled = self.app.autostart_enabled()
-            self.autostart_row.set_subtitle(self._("Enabled") if enabled else self._("Disabled"))
-
-        def _issue_card(self, issue: Issue, checked_at: str) -> Gtk.Widget:
-            severity_label = self._severity_label(issue.severity)
-            translated_title = self._(issue.title)
-
-            card = Adw.Bin()
-            card.add_css_class("card")
-            card.update_property(
-                [Gtk.AccessibleProperty.LABEL, Gtk.AccessibleProperty.DESCRIPTION],
-                [
-                    f"{severity_label}: {translated_title}",
-                    f"{self._(issue.meaning)} {self._('What you can try')}: {' '.join(self._(suggestion) for suggestion in issue.suggestions[:2])}",
-                ],
-            )
-            box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
-            box.set_margin_top(18)
-            box.set_margin_bottom(18)
-            box.set_margin_start(18)
-            box.set_margin_end(18)
-            card.set_child(box)
-
-            title_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
-            box.append(title_box)
-            severity_icon = Gtk.Image.new_from_icon_name(self._severity_icon(issue.severity))
-            severity_icon.set_tooltip_text(severity_label)
-            title_box.append(severity_icon)
-
-            title = Gtk.Label(xalign=0)
-            title.set_hexpand(True)
-            title.add_css_class("title-4")
-            title.set_text(translated_title)
-            title_box.append(title)
-
-            chip = Gtk.Label(label=severity_label)
-            chip.add_css_class(self._severity_css(issue.severity))
-            chip.add_css_class("pill")
-            title_box.append(chip)
-
-            severity_summary = Gtk.Label(xalign=0)
-            severity_summary.add_css_class("caption")
-            severity_summary.set_text(f"{self._('Severity')}: {severity_label}")
-            box.append(severity_summary)
-
-            meaning = Gtk.Label(xalign=0, wrap=True)
-            meaning.set_text(self._(issue.meaning))
-            box.append(meaning)
-
-            suggestion_heading = Gtk.Label(xalign=0)
-            suggestion_heading.add_css_class("heading")
-            suggestion_heading.set_text(self._("What you can try"))
-            box.append(suggestion_heading)
-
-            suggestions = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-            box.append(suggestions)
-            for suggestion in issue.suggestions:
-                row = Gtk.Label(xalign=0, wrap=True)
-                row.set_text(f"• {self._(suggestion)}")
-                suggestions.append(row)
-
-            actions = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-            box.append(actions)
-            if issue.action:
-                action_label = self._(self._action_label(issue.action))
-                primary = Gtk.Button(label=action_label)
-                primary.set_tooltip_text(action_label)
-                primary.set_can_focus(True)
-                primary.connect("clicked", self._launch_action, issue.action)
-                actions.append(primary)
-
-            copy_button = Gtk.Button(label=self._("Copy diagnostics"))
-            copy_button.set_tooltip_text(self._("Copy full diagnostic report to clipboard"))
-            copy_button.set_can_focus(True)
-            copy_button.connect("clicked", lambda *_: self.app.on_copy_diagnostics())
-            actions.append(copy_button)
-
-            expander = Gtk.Expander(label=self._("Show technical details"))
-            expander.set_tooltip_text(self._("Show technical details (press Enter or Space)"))
-            expander.set_can_focus(True)
-            box.append(expander)
-            details_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-            expander.set_child(details_box)
-            for key, value in issue.details.items():
-                detail = Gtk.Label(xalign=0, wrap=True)
-                detail.set_selectable(True)
-                detail.set_text(f"{key}: {value}")
-                details_box.append(detail)
-
-            seen = Gtk.Label(xalign=0)
-            seen.add_css_class("caption")
-            seen.set_text(f"{self._('Seen')}: {checked_at}")
-            box.append(seen)
-            return card
-
-        def _severity_icon(self, severity: Severity) -> str:
-            return {
-                Severity.HEALTHY: "emblem-ok-symbolic",
-                Severity.WARNING: "dialog-warning-symbolic",
-                Severity.CRITICAL: "dialog-error-symbolic",
-            }[severity]
-
-        def _severity_label(self, severity: Severity) -> str:
-            return {Severity.HEALTHY: "Healthy", Severity.WARNING: "Warning", Severity.CRITICAL: "Critical"}[severity]
-
-        def _severity_css(self, severity: Severity) -> str:
-            return {Severity.HEALTHY: "success", Severity.WARNING: "warning", Severity.CRITICAL: "error"}[severity]
-
-        def _action_label(self, action: str) -> str:
-            return {
-                "network-settings": "Open Network Settings",
-                "system-monitor": "Open System Monitor",
-                "disk-usage": "Open Disk Usage Analyzer",
-            }.get(action, "Re-run checks")
-
-        def _launch_action(self, _button: Gtk.Button, action: str) -> None:
-            import shutil
-
-            commands = {
-                "network-settings": [["gnome-control-center", "network"], ["nm-connection-editor"]],
-                "system-monitor": [["gnome-system-monitor"], ["mate-system-monitor"]],
-                "disk-usage": [["baobab"]],
-            }
-            for command in commands.get(action, []):
-                if shutil.which(command[0]):
-                    subprocess.Popen(command)
-                    return
-            self.show_toast(self._("No suitable desktop helper was found for this action."))
 
 
 def main() -> int:
     if gi is None:
         print(
-            "Signal Lantern needs PyGObject, GTK 4, and libadwaita installed.\n"
+            "Signal Lantern needs PyGObject, GTK 4, and libadwaita 1.5 or newer installed.\n"
             "Ubuntu/Debian: sudo apt install python3-gi python3-gi-cairo gir1.2-gtk-4.0 gir1.2-adw-1"
         )
         return 2

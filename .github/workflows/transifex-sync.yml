@@ -73,6 +73,9 @@ jobs:
         run: |
           tx pull --all --minimum-perc=${{ steps.threshold.outputs.min_completion }}
 
+      - name: Install gettext
+        run: sudo apt-get update && sudo apt-get install -y gettext
+
       - name: Sync PO files to po/ directory
         run: |
           python3 scripts/sync-translations.py \

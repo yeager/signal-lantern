@@ -1,5 +1,5 @@
 Name:           signal-lantern
-Version:        0.1.1
+Version:        0.3.0
 Release:        1%{?dist}
 Summary:        GTK desktop helper that explains common Linux system problems
 License:        MIT
@@ -16,7 +16,10 @@ BuildRequires:  desktop-file-utils
 
 Requires:       python3-gobject
 Requires:       gtk4
-Requires:       libadwaita
+Requires:       libadwaita >= 1.5
+Requires:       librsvg2
+Recommends:     lm_sensors
+Recommends:     udisks2
 Requires:       iproute
 Requires:       iputils
 Recommends:     NetworkManager
@@ -52,6 +55,7 @@ install -Dm644 data/io.github.signallantern.desktop \
     %{buildroot}%{_datadir}/applications/io.github.signallantern.desktop
 desktop-file-validate %{buildroot}%{_datadir}/applications/io.github.signallantern.desktop
 
+install -Dm644 data/io.github.signallantern.metainfo.xml %{buildroot}%{_metainfodir}/io.github.signallantern.metainfo.xml
 # Icon
 install -Dm644 data/io.github.signallantern.svg \
     %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/io.github.signallantern.svg
@@ -70,4 +74,5 @@ done
 %doc README.md
 %{_bindir}/signal-lantern
 %{_datadir}/applications/io.github.signallantern.desktop
+%{_metainfodir}/io.github.signallantern.metainfo.xml
 %{_datadir}/icons/hicolor/scalable/apps/io.github.signallantern.svg

@@ -3,6 +3,8 @@ from __future__ import annotations
 import os
 import re
 import shutil
+import socket
+import struct
 import subprocess
 import sys
 import time
@@ -10,8 +12,9 @@ import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
+from .maintenance import Maintenance, in_flatpak, system_disk
 from .models import Issue, Severity, Snapshot
 
 APP_PUBLIC_DNS = ("1.1.1.1", 53)
@@ -24,6 +27,8 @@ PUBLIC_DNS_LATENCY_SLOW_MS = 120.0
 PUBLIC_DNS_JITTER_WARN_MS = 35.0
 PUBLIC_DNS_TARGETS = ["1.1.1.1", "8.8.8.8"]
 LATENCY_SAMPLE_WINDOW = 6
+PACKET_LOSS_WARN_PERCENT = 5.0
+PINGS_PER_CHECK = 5
 WIFI_WEAK_DBM = -72
 CAPTIVE_PORTAL_PROBE_URL = "http://connectivitycheck.gstatic.com/generate_204"
 CAPTIVE_PORTAL_SUCCESS_HTTP = 204
@@ -40,18 +45,29 @@ class HealthState:
     previous_cpu_idle: int = 0
     cpu_usage_percent: float = 0.0
     public_dns_latency_samples: list[float] = field(default_factory=list)
+    loss_samples: list[float] = field(default_factory=list)
+    ping_works: bool = False
 
 
 class HealthEngine:
-    def __init__(self) -> None:
+    def __init__(
+        self,
+        hot_sensors: Callable[[], list[dict[str, Any]]] | None = None,
+        limits: Callable[[], dict[str, float]] | None = None,
+        maintenance: Maintenance | None = None,
+    ) -> None:
+        self._limits = limits or dict
+        self.maintenance = maintenance
         self.state = HealthState()
+        self._hot_sensors = hot_sensors
 
-    def collect(self) -> Snapshot:
+    def collect(self, force: bool = False) -> Snapshot:
         raw = self._raw_system_state()
+        raw.update(self.maintenance.collect(force) if self.maintenance else {})
         issues = self._build_issues(raw)
         checked_at = time.strftime("%Y-%m-%d %H:%M:%S")
         metrics = self._metrics(raw)
-        status_line = self._status_line(issues)
+        status_line = self.status_line(issues)
         return Snapshot(issues=issues, status_line=status_line, checked_at=checked_at, metrics=metrics, raw=raw)
 
     def _raw_system_state(self) -> dict[str, Any]:
@@ -74,6 +90,7 @@ class HealthEngine:
             "battery": battery,
             "storage": storage,
             "audio": audio,
+            "hot_sensors": self._hot_sensors() if self._hot_sensors else [],
         }
 
     def _build_issues(self, raw: dict[str, Any]) -> list[Issue]:
@@ -344,7 +361,29 @@ class HealthEngine:
                 )
             )
 
-        if cpu["usage_percent"] >= CPU_HIGH_WATERMARK:
+        if dns.get("loss_percent") is not None and dns["loss_percent"] >= PACKET_LOSS_WARN_PERCENT:
+            issues.append(
+                Issue(
+                    key="packet_loss",
+                    severity=Severity.WARNING,
+                    title=N_("Data is getting lost on the way"),
+                    meaning=N_("Some of the traffic to the internet never arrives. Calls and games may cut out and pages may load slowly."),
+                    suggestions=[
+                        N_("If you are on Wi-Fi, move closer to the router or try Ethernet."),
+                        N_("Restart the router if you can."),
+                        N_("Look at packet loss under Graphs. If it keeps coming back, show the graph to your internet provider."),
+                    ],
+                    details={"loss_percent": round(dns["loss_percent"], 1), "target": dns.get("public_target") or "unknown"},
+                    source="dns",
+                    action="network-settings",
+                    notification_body=N_("Some of the traffic to the internet is getting lost."),
+                )
+            )
+
+        self._maintenance_issues(raw, issues)
+        limits = self._limits()
+
+        if cpu["usage_percent"] >= limits.get("cpu", CPU_HIGH_WATERMARK):
             issues.append(
                 Issue(
                     key="high_cpu",
@@ -367,7 +406,32 @@ class HealthEngine:
                 )
             )
 
-        if memory["available_percent"] <= MEMORY_LOW_PERCENT:
+        hot_sensors = raw.get("hot_sensors") or []
+        if hot_sensors:
+            critical = any(sensor["critical"] for sensor in hot_sensors)
+            issues.append(
+                Issue(
+                    key="high_temperature",
+                    severity=Severity.CRITICAL if critical else Severity.WARNING,
+                    title=N_("Hardware is running hot"),
+                    meaning=N_("A component is dangerously hot. The computer may slow down or switch itself off to protect the hardware.")
+                    if critical
+                    else N_("A component has been close to its temperature limit for a while. The computer may slow down to cool off."),
+                    suggestions=[
+                        N_("Make sure the air vents are not blocked. Do not use a laptop on a bed or sofa."),
+                        N_("Close demanding apps or games and let the computer cool down."),
+                        N_("If it keeps happening, clean dust from fans and vents."),
+                    ],
+                    details={
+                        sensor["name"]: f"{sensor['value']:.0f} °C (limit {sensor['warning']:.0f} °C)" for sensor in hot_sensors
+                    },
+                    source="temperature",
+                    action="system-monitor",
+                    notification_body=N_("Check the air vents and close demanding apps so the computer can cool down."),
+                )
+            )
+
+        if memory["available_percent"] <= 100 - limits.get("memory", 100 - MEMORY_LOW_PERCENT):
             issues.append(
                 Issue(
                     key="low_memory",
@@ -391,7 +455,7 @@ class HealthEngine:
                 )
             )
 
-        if disk["used_percent"] >= DISK_LOW_PERCENT:
+        if disk["used_percent"] >= limits.get("disk", DISK_LOW_PERCENT):
             issues.append(
                 Issue(
                     key="low_disk",
@@ -627,7 +691,93 @@ class HealthEngine:
         severity_order = {Severity.CRITICAL: 0, Severity.WARNING: 1, Severity.HEALTHY: 2}
         return sorted(issues, key=lambda issue: severity_order[issue.severity])
 
-    def _status_line(self, issues: list[Issue]) -> str:
+    def _maintenance_issues(self, raw: dict[str, Any], issues: list[Issue]) -> None:
+        disks = raw.get("disks") or []
+        failing = [disk for disk in disks if disk.state == "failing"]
+        worn = [disk for disk in disks if disk.state == "worn"]
+        if failing:
+            issues.append(
+                Issue(
+                    key="disk_failing",
+                    severity=Severity.CRITICAL,
+                    title=N_("A disk is about to fail"),
+                    meaning=N_("The disk itself reports that it is failing. It may stop working at any time, and everything on it could be lost."),
+                    suggestions=[
+                        N_("Back up your important files right now, to another disk or the cloud."),
+                        N_("Replace the disk as soon as you can."),
+                        N_("Avoid large updates and heavy use until the files are safe."),
+                    ],
+                    details=self._disk_details(failing),
+                    source="disk",
+                    notification_body=N_("Back up your files now. A disk reports that it is failing."),
+                )
+            )
+        if worn:
+            issues.append(
+                Issue(
+                    key="disk_worn",
+                    severity=Severity.WARNING,
+                    title=N_("A disk is wearing out"),
+                    meaning=N_("The disk still works, but it has damaged areas or has used up most of its expected life."),
+                    suggestions=[
+                        N_("Make sure you have a recent backup."),
+                        N_("Plan to replace the disk."),
+                        N_("Look at the System page now and then to see if it gets worse."),
+                    ],
+                    details=self._disk_details(worn),
+                    source="disk",
+                    notification_body=N_("Check your backups. A disk is starting to wear out."),
+                )
+            )
+        services = raw.get("services") or []
+        if services:
+            issues.append(
+                Issue(
+                    key="services_failed",
+                    severity=Severity.WARNING,
+                    title=N_("A background service has stopped"),
+                    meaning=N_("A program that should run in the background has crashed or could not start. Something may not work as it should."),
+                    suggestions=[
+                        N_("Open the System page to see which service it is and read its log."),
+                        N_("Restart the computer and see if it comes back."),
+                        N_("If you do not miss anything, you can mute this warning."),
+                    ],
+                    details={service.unit: service.description for service in services},
+                    source="system",
+                    notification_body=N_("Open Signal Lantern to see which service it is."),
+                )
+            )
+        updates = raw.get("updates")
+        if updates and updates.security:
+            issues.append(
+                Issue(
+                    key="security_updates",
+                    severity=Severity.WARNING,
+                    title=N_("Security updates are waiting"),
+                    meaning=N_("There are updates that fix known security holes. Install them to keep the computer safe."),
+                    suggestions=[
+                        N_("Open the software updater and install the updates."),
+                        N_("Save your work first. Some updates need a restart."),
+                    ],
+                    details={"packages": ", ".join(updates.security[:20]), "count": len(updates.security)},
+                    source="system",
+                    action="software-updates",
+                    notification_body=N_("Open the software updater to install them."),
+                )
+            )
+
+    def _disk_details(self, disks: list[Any]) -> dict[str, str]:
+        return {
+            disk.name: ", ".join(
+                f"{name}: {value}" for name, value in (
+                    ("state", disk.state), ("wear_percent", disk.wear), ("bad_sectors", disk.bad_sectors),
+                    ("spare_percent", disk.spare), ("media_errors", disk.media_errors), ("power_on_hours", disk.hours),
+                    ("warnings", " ".join(disk.warnings) or None),
+                ) if value is not None)
+            for disk in disks
+        }
+
+    def status_line(self, issues: list[Issue]) -> str:
         if not issues:
             return N_("Your system looks healthy.")
         critical_count = sum(1 for issue in issues if issue.severity == Severity.CRITICAL)
@@ -645,25 +795,25 @@ class HealthEngine:
         storage = raw["storage"]
         audio = raw["audio"]
 
-        network_value = "Captive portal" if network.get("captive_portal") else ("Online" if network["connected"] else "Offline")
-        wifi_value = "N/A"
+        network_value = N_("Captive portal") if network.get("captive_portal") else (N_("Online") if network["connected"] else N_("Offline"))
+        wifi_value = N_("N/A")
         if network.get("wifi_hardware") == "missing":
-            wifi_value = "Adapter missing"
+            wifi_value = N_("Adapter missing")
         elif network.get("wifi_hardware") == "disabled":
-            wifi_value = "Hardware blocked"
+            wifi_value = N_("Hardware blocked")
         elif network.get("wifi_radio") == "disabled":
-            wifi_value = "Off"
+            wifi_value = N_("Off")
         elif network.get("wifi_signal_dbm") is not None:
-            label = "Weak" if network["wifi_signal_dbm"] <= WIFI_WEAK_DBM else "OK"
+            label = N_("Weak") if network["wifi_signal_dbm"] <= WIFI_WEAK_DBM else N_("OK")
             wifi_value = f"{label} ({network.get('wifi_signal_percent', '?')}%)"
-        gateway_value = "Reachable" if network.get("gateway_reachable") else ("Unreachable" if network.get("gateway") else "Unknown")
-        dns_value = f"{int(dns['latency_ms'])} ms" if dns.get("latency_ms") is not None else ("Failing" if dns.get("success") is False else "Unknown")
+        gateway_value = {True: N_("Reachable"), False: N_("Unreachable")}.get(network.get("gateway_reachable"), N_("Unknown"))
+        dns_value = f"{int(dns['latency_ms'])} ms" if dns.get("latency_ms") is not None else (N_("Failing") if dns.get("success") is False else N_("Unknown"))
         if dns.get("public_latency_ms") is not None:
             dns_value = f"{int(dns['public_latency_ms'])} ms"
             if dns.get("public_jitter_ms") is not None and dns["public_jitter_ms"] >= PUBLIC_DNS_JITTER_WARN_MS:
                 dns_value += f" ±{int(dns['public_jitter_ms'])}"
         if storage.get("root_read_only"):
-            disk_value = "Read-only"
+            disk_value = N_("Read-only")
         elif storage.get("boot_used_percent") is not None and storage["boot_used_percent"] >= 90:
             disk_value = f"/boot {storage['boot_used_percent']:.0f}% used"
         else:
@@ -680,16 +830,16 @@ class HealthEngine:
         }
         if audio.get("backend_available"):
             if not audio.get("server_running"):
-                metrics["Audio"] = "Service down"
+                metrics["Audio"] = N_("Service down")
             elif not audio.get("has_sinks"):
-                metrics["Audio"] = "No output"
+                metrics["Audio"] = N_("No output")
             elif audio.get("output_muted"):
-                metrics["Audio"] = "Muted"
+                metrics["Audio"] = N_("Muted")
             else:
                 volume = audio.get("output_volume_percent")
-                metrics["Audio"] = f"{volume:.0f}%" if volume is not None else "Unknown"
+                metrics["Audio"] = f"{volume:.0f}%" if volume is not None else N_("Unknown")
         if battery.get("present") and battery.get("percent") is not None:
-            suffix = "charging" if battery.get("charging") else "battery"
+            suffix = N_("charging") if battery.get("charging") else N_("battery")
             metrics["Power"] = f"{battery['percent']:.0f}% {suffix}"
         return metrics
 
@@ -702,6 +852,8 @@ class HealthEngine:
             if match:
                 gateway = match.group(1)
                 active_interface = match.group(2)
+        elif not shutil.which("ip"):
+            gateway, active_interface = self._default_route()
 
         nmcli_state = self._command(["nmcli", "-t", "-f", "STATE", "general"], timeout=4)
         connectivity = self._command(["nmcli", "-t", "-f", "CONNECTIVITY", "general"], timeout=4)
@@ -793,6 +945,19 @@ class HealthEngine:
             "wifi_signal_dbm": wifi_signal_dbm,
         }
 
+    def _default_route(self) -> tuple[str | None, str | None]:
+        """Same answer as `ip route`, for systems and sandboxes without that command."""
+        try:
+            lines = Path("/proc/net/route").read_text(encoding="utf-8").splitlines()[1:]
+        except OSError:
+            return None, None
+        for line in lines:
+            interface, destination, gateway = line.split()[:3]
+            if destination == "00000000" and gateway != "00000000":
+                # The kernel prints the address in the processor's own byte order.
+                return socket.inet_ntoa(struct.pack("=I", int(gateway, 16))), interface
+        return None, None
+
     def _reboot_state(self) -> dict[str, Any]:
         marker = Path("/var/run/reboot-required")
         reason_file = Path("/var/run/reboot-required.pkgs")
@@ -822,7 +987,10 @@ class HealthEngine:
             )
             latency_ms = (time.perf_counter() - started) * 1000
         except (OSError, subprocess.SubprocessError) as error:
+            # Keep measuring, so an outage shows up as lost packets in the history.
+            probe = self._public_dns_probe() if self.state.ping_works else {}
             return {
+                "loss_now": probe.get("loss"),
                 "success": False,
                 "latency_ms": None,
                 "resolver": resolver,
@@ -840,6 +1008,9 @@ class HealthEngine:
             samples.append(public_probe["latency_ms"])
             samples = samples[-LATENCY_SAMPLE_WINDOW:]
             self.state.public_dns_latency_samples = samples
+        if public_probe.get("loss") is not None:
+            self.state.loss_samples = [*self.state.loss_samples, public_probe["loss"]][-LATENCY_SAMPLE_WINDOW:]
+        losses = self.state.loss_samples
         jitter_ms = None
         if len(samples) >= 3:
             mean = sum(samples) / len(samples)
@@ -854,25 +1025,57 @@ class HealthEngine:
             "public_latency_ms": public_probe["latency_ms"],
             "public_jitter_ms": jitter_ms,
             "public_samples": samples,
+            "loss_percent": sum(losses) / len(losses) if len(losses) >= 3 else None,
+            "loss_now": public_probe.get("loss"),
             "public_error": public_probe.get("error"),
         }
 
     def _public_dns_probe(self) -> dict[str, Any]:
+        """Response time and packet loss towards a stable address on the internet."""
         if not shutil.which("ping"):
-            return {"target": None, "latency_ms": None, "error": "ping unavailable"}
+            return self._connect_probe()
+        lost = None
+        for target in PUBLIC_DNS_TARGETS:
+            result = self._ping(target)
+            if result is None:
+                continue
+            loss, latency = result
+            if latency is not None:
+                self.state.ping_works = True
+                return {"target": target, "latency_ms": latency, "loss": loss}
+            lost = loss
+        # Many networks block ping completely. Only call it loss if ping has worked before.
+        if lost is not None and self.state.ping_works:
+            return {"target": PUBLIC_DNS_TARGETS[0], "latency_ms": None, "loss": lost, "error": "no reply"}
+        return self._connect_probe()
+
+    def _ping(self, target: str) -> tuple[float, float | None] | None:
+        """Return (loss percent, average milliseconds)."""
+        try:
+            output = subprocess.run(
+                ["ping", "-n", "-q", "-c", str(PINGS_PER_CHECK), "-i", "0.25", "-W", "1", target],
+                capture_output=True, text=True, timeout=6, env={**os.environ, "LC_ALL": "C"}).stdout
+        except (OSError, subprocess.SubprocessError):
+            return None
+        return self.parse_ping(output)
+
+    @staticmethod
+    def parse_ping(output: str) -> tuple[float, float | None] | None:
+        loss = re.search(r"([0-9.]+)% packet loss", output)
+        if not loss:
+            return None
+        times = re.search(r"= [0-9.]+/([0-9.]+)/", output)
+        return float(loss.group(1)), float(times.group(1)) if times else None
+
+    def _connect_probe(self) -> dict[str, Any]:
         for target in PUBLIC_DNS_TARGETS:
             started = time.perf_counter()
-            output = self._command(["ping", "-c", "1", "-W", "2", target], timeout=4)
-            if not output:
+            try:
+                with socket.create_connection((target, 443), timeout=2):
+                    return {"target": target, "latency_ms": (time.perf_counter() - started) * 1000, "loss": None}
+            except OSError:
                 continue
-            latency_match = re.search(r"time=([0-9.]+) ms", output)
-            if latency_match:
-                return {
-                    "target": target,
-                    "latency_ms": float(latency_match.group(1)),
-                    "elapsed_ms": (time.perf_counter() - started) * 1000,
-                }
-        return {"target": PUBLIC_DNS_TARGETS[0], "latency_ms": None, "error": "public DNS ping failed"}
+        return {"target": PUBLIC_DNS_TARGETS[0], "latency_ms": None, "loss": None, "error": "no connection"}
 
     def _cpu_state(self) -> dict[str, Any]:
         usage_percent = self._cpu_usage_percent()
@@ -942,7 +1145,7 @@ class HealthEngine:
         }
 
     def _disk_state(self) -> dict[str, float | str]:
-        usage = shutil.disk_usage("/")
+        usage = shutil.disk_usage(system_disk())
         used_percent = (usage.used / usage.total) * 100 if usage.total else 0.0
         return {
             "mount": "/",
@@ -971,7 +1174,8 @@ class HealthEngine:
     def _storage_state(self) -> dict[str, Any]:
         root_read_only = False
         mounts = Path("/proc/mounts")
-        if mounts.exists():
+        # A sandbox always has a read-only root, which says nothing about the disk.
+        if mounts.exists() and not in_flatpak():
             for line in mounts.read_text(encoding="utf-8").splitlines():
                 parts = line.split()
                 if len(parts) >= 4 and parts[1] == "/":

@@ -2,9 +2,70 @@
 
 ![Signal Lantern screenshot](assets/signal-lantern-screenshot.png)
 
-Signal Lantern is a GTK 4 + libadwaita prototype for Linux desktops that watches common network and system problems, explains them in plain English, and still exposes useful technical detail when you want it.
+Signal Lantern is a GTK 4 + libadwaita app for Linux desktops. It watches common network and system problems, explains them in plain language, and shows what the hardware is doing in a compact view inspired by terminal monitors such as btop.
 
-## What the prototype includes
+## Monitoring
+
+- **Overview:** processor and every core, memory, disks, network traffic, temperatures and processes, updated every other second. Click a process to end it.
+- **Graphs:** live, 1 hour, 24 hours, 7 days and 30 days. Point at a graph to read exact values.
+- **Temperatures:** every sensor Linux exposes through `hwmon` (processor, AMD and other graphics cards, NVMe and SATA disks, memory, Wi-Fi, motherboard), NVIDIA cards through `nvidia-smi`, and fan speeds. No root access needed.
+- **Overheating warning** when a processor, graphics card, disk or memory module stays near its limit for 30 seconds. Motherboard inputs are shown but never raise an alarm, because unconnected ones report nonsense.
+- **System:** disk health (SMART) and SSD wear through UDisks, crashed background services with their logs, waiting updates with security updates counted separately, battery wear and power use.
+- **What happened here?** Click any point in a graph to see which programs used the most at that time.
+- **Internet quality:** response time and packet loss over time, useful when talking to your provider.
+- **Your own limits** for processor, memory, disk and every temperature sensor.
+- **Mute** a warning for an hour, a day, a week or until you turn it on again. It is still logged.
+- **Themes:** five built in, one of them light. Theme files for btop in `~/.config/btop/themes`, `/usr/share/btop/themes` or `~/.config/signal-lantern/themes` show up in Preferences.
+- **Mini window** (`Ctrl+M`) with only the main meters.
+- **Event log** of problems that came and went, even while you were away.
+- **System tray icon** with bars for processor, memory and disk, plus a menu.
+
+Sleeping laptop graphics cards are left asleep instead of being woken up to read their temperature. SATA disks are read once a minute.
+
+If sensors are missing, install `lm-sensors` and run `sudo sensors-detect`. SATA disks need `sudo modprobe drivetemp`.
+
+### Processes
+
+`Ctrl+F` searches by name, user or number. In the list, the arrow keys move, `t` switches to the tree, left and right fold a branch, and `Delete` or `k` ends the selected process after a question.
+
+### Processor power
+
+Linux only lets root read the processor's energy counter, because it can leak secrets to other programs (the PLATYPUS attack). To allow it anyway on a computer only you use:
+
+```bash
+echo 'z /sys/class/powercap/intel-rapl:*/energy_uj 0444 - - -' | sudo tee /etc/tmpfiles.d/signal-lantern-power.conf
+sudo systemd-tmpfiles --create signal-lantern-power.conf
+```
+
+Graphics card power and the battery's own reading need no extra permission.
+
+### System tray
+
+Closing the window minimizes it to the system tray. Quit from the tray menu or with `Ctrl+Q`. This can be changed in Preferences.
+
+| Desktop | Icon | Values next to the icon |
+|---|---|---|
+| Ubuntu | yes | yes |
+| GNOME on other distributions | needs the [AppIndicator extension](https://extensions.gnome.org/extension/615/appindicator-support/) | yes |
+| KDE Plasma, Xfce, Cinnamon, Budgie | yes | shown in the tooltip |
+
+Without a system tray, closing the window quits the app.
+
+### Where data is stored
+
+- History: `~/.local/share/signal-lantern/history.db` (SQLite). One-minute averages for 8 days, then 15-minute averages for 90 days by default.
+- Settings: `~/.config/signal-lantern/settings.json`
+
+To explain peaks, the names of the busiest programs are saved once a minute and kept for 8 days. Turn this off in Preferences.
+
+No measurements are sent anywhere. The network checks ping `1.1.1.1` and `8.8.8.8` and look up `example.com`. Export history as CSV from the main menu.
+
+### Command line
+
+- `signal-lantern --background` starts minimized
+- `signal-lantern --version`
+
+## Health checks
 
 - GTK 4 + libadwaita desktop app shell
 - Beginner-first issue cards with expandable technical details
@@ -36,6 +97,15 @@ Signal Lantern is a GTK 4 + libadwaita prototype for Linux desktops that watches
 
 - `src/signallantern/app.py` GTK application and UI
 - `src/signallantern/checks.py` health engine and Linux probes
+- `src/signallantern/window.py` window and pages
+- `src/signallantern/charts.py` graphs and meters drawn with Cairo
+- `src/signallantern/sensors.py` temperatures, fans, load, disks, network and processes from `/proc` and `/sys`
+- `src/signallantern/maintenance.py` disk health, services and updates
+- `src/signallantern/themes.py` built-in themes and btop theme files
+- `src/signallantern/processes.py`, `process_tree.py`, `system_page.py`, `mini.py`, `widgets.py` parts of the window
+- `src/signallantern/history.py` measurement history and event log
+- `src/signallantern/tray.py` system tray icon over D-Bus
+- `src/signallantern/settings.py` preferences and autostart
 - `src/signallantern/models.py` issue/snapshot data model
 - `src/signallantern/i18n.py` gettext-based translation loader
 - `data/io.github.signallantern.desktop` desktop launcher
@@ -52,10 +122,12 @@ Signal Lantern is a GTK 4 + libadwaita prototype for Linux desktops that watches
 
 ## Runtime dependencies
 
+libadwaita 1.5 or newer is required, which means Ubuntu 24.04, Debian 13, Fedora 40 or later.
+
 On Ubuntu or Debian:
 
 ```bash
-sudo apt install python3 python3-gi python3-gi-cairo gir1.2-gtk-4.0 gir1.2-adw-1 network-manager iproute2 iputils-ping
+sudo apt install python3 python3-gi python3-gi-cairo gir1.2-gtk-4.0 gir1.2-adw-1 librsvg2-common network-manager iproute2 iputils-ping
 ```
 
 Optional helpers for action buttons:
@@ -67,7 +139,6 @@ sudo apt install gnome-control-center gnome-system-monitor baobab
 ## Run locally from source
 
 ```bash
-cd /Users/bosse/.openclaw/workspace-main/projects/signal-lantern
 chmod +x scripts/run.sh
 ./scripts/run.sh
 ```
@@ -83,7 +154,6 @@ PYTHONPATH=src python3 -m signallantern
 Syntax/import smoke test:
 
 ```bash
-cd /Users/bosse/.openclaw/workspace-main/projects/signal-lantern
 PYTHONPATH=src python3 -m compileall src
 PYTHONPATH=src python3 - <<'PY'
 from signallantern.checks import HealthEngine
@@ -120,7 +190,7 @@ This refreshes `locale/signal-lantern.pot`, merges `po/*.po`, and writes compile
 
 ## Autostart after login
 
-The app can enable autostart from its own UI. That creates a desktop entry under:
+Turn it on in Preferences. The app then starts minimized, without opening its window, and waits a moment for the network before the first check. This creates a desktop entry under:
 
 - `~/.config/autostart/io.github.signallantern.desktop`
 
@@ -160,7 +230,7 @@ This creates `dist/signal-lantern-appdir.tar.gz`, a lightweight appdir-style bun
 This installs build dependencies, compiles translations, and runs `dpkg-buildpackage`. The resulting `.deb` lands in the parent directory. Install it with:
 
 ```bash
-sudo dpkg -i ../signal-lantern_0.1.1-1_all.deb
+sudo dpkg -i ../signal-lantern_0.3.0-1_all.deb
 sudo apt-get install -f   # resolve any missing deps
 ```
 
@@ -173,8 +243,12 @@ sudo apt-get install -f   # resolve any missing deps
 This installs build dependencies, creates a source tarball from `git archive`, and runs `rpmbuild`. The resulting `.rpm` lands under `~/rpmbuild/RPMS/noarch/`. Install it with:
 
 ```bash
-sudo dnf install ~/rpmbuild/RPMS/noarch/signal-lantern-0.1.1-1.*.noarch.rpm
+sudo dnf install ~/rpmbuild/RPMS/noarch/signal-lantern-0.3.0-1.*.noarch.rpm
 ```
+
+## Flatpak
+
+`packaging/flatpak/io.github.yeager.signal-lantern.yml` builds a Flatpak. The sandbox hides other programs, services and package updates, so those parts are limited. The manifest has not been test-built yet.
 
 ## Accessibility
 
@@ -185,9 +259,7 @@ The current UI now includes a first-pass a11y layer:
 - fewer noisy focus stops, so keyboard users land on controls instead of decorative containers
 - plain-text severity summaries inside issue cards, so important states are still understandable in high-contrast or low-color situations
 - a visible “changed since last check” summary block in the main status card
-- keyboard shortcuts for the two global actions:
-  - `Ctrl+R` runs health checks again
-  - `Ctrl+Shift+C` copies diagnostics
+- keyboard shortcuts: `Ctrl+R` runs the checks again, `Ctrl+Shift+C` copies diagnostics, `Ctrl+1` to `Ctrl+5` switch page, `Ctrl+Q` quits
 - selectable technical detail rows for copy/paste without turning every detail row into a separate focus stop
 
 This is a pragmatic first pass, not a full accessibility audit.
@@ -217,4 +289,4 @@ Required GitHub secret:
 - DNS timing currently uses a real lookup of `example.com` via the system resolver.
 - Gateway reachability uses `ping`, so environments that block ICMP may report false positives.
 - The app now loads compiled gettext catalogs when they are available, and falls back to source strings when they are not.
-- Tray support is intentionally skipped in this first prototype because modern GTK 4 desktops do not offer a consistent cross-desktop tray API.
+- The system tray uses the StatusNotifierItem protocol directly, because GTK 4 has no tray API.

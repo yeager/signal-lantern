@@ -82,10 +82,19 @@
 - Added a simple autostart toggle in the app.
 - Added a “changed since last check” summary so users can see what is new or resolved.
 
+## Hardware monitoring (2027-01-02)
+
+- Added temperatures, fans, processes, live graphs, history, event log and system tray.
+- Redesigned the window in a dark terminal-monitor style.
+- Autostart now starts minimized. Entries written by 0.1.x are updated.
+- Tested with simulated sensors and a simulated tray host. Real hardware and real panels still need a check.
+
+## System page, limits, themes (2027-01-02)
+
+- Added disk health, services, updates, power, program history, own limits, muting, themes, process tree, mini window.
+- Added a Flatpak manifest and AppStream metadata. The Flatpak has not been built yet.
+
 ## Remaining gaps
 
-- No tray/background service integration yet.
-- No historical charting or incident log persistence yet.
-- No Flatpak manifest yet.
 - Native DEB/RPM packaging exists, but it still needs real Linux install testing before calling it production-ready.
 - Network checks are intentionally conservative and may need tuning on real Linux hardware.

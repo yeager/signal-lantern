@@ -31,3 +31,5 @@ class Snapshot:
     checked_at: str
     metrics: dict[str, str]
     raw: dict[str, Any] = field(default_factory=dict)
+    # Issues the user has chosen not to see. They are still logged.
+    muted: list[Issue] = field(default_factory=list)

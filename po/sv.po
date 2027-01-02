@@ -1,231 +1,825 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: signal-lantern 0.1.1\n"
+"Project-Id-Version: signal-lantern 0.3.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 16:54+0100\n"
+"POT-Creation-Date: 2027-01-02 07:54+0100\n"
 "Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:101
-msgid "Diagnostics copied to the clipboard."
-msgstr "Diagnostik kopierad till urklipp."
+#: src/signallantern/app.py:87
+msgid "Start minimized, without opening the window"
+msgstr "Starta minimerat, utan att öppna fönstret"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:114
-msgid "Autostart enabled."
-msgstr "Automatisk start är aktiverad."
+#: src/signallantern/app.py:89
+msgid "Show the version and exit"
+msgstr "Visa versionen och avsluta"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:122
-msgid "Autostart disabled."
-msgstr "Automatisk start är inaktiverad."
+#: src/signallantern/app.py:244
+msgid "Signal Lantern is still running"
+msgstr "Signal Lantern körs fortfarande"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:146
-msgid "The health check failed. Please try again."
-msgstr "Hälsokontrollen misslyckades. Försök igen."
+#: src/signallantern/app.py:245
+msgid ""
+"You find it in the system tray. Choose Quit in its menu to close it "
+"completely."
+msgstr ""
+"Du hittar det i systemfältet. Välj Avsluta i menyn för att stänga det helt."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:175
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:386
-msgid "New issues"
-msgstr "Nya problem"
+#: src/signallantern/app.py:335 src/signallantern/window.py:36
+#: src/signallantern/window.py:56 src/signallantern/window.py:355
+#: src/signallantern/window.py:516 src/signallantern/system_page.py:158
+#: src/signallantern/mini.py:41
+msgid "Processor"
+msgstr "Processor"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:177
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:388
-msgid "Resolved issues"
-msgstr "Lösta problem"
+#: src/signallantern/app.py:335 src/signallantern/window.py:38
+#: src/signallantern/window.py:43 src/signallantern/window.py:44
+#: src/signallantern/window.py:56 src/signallantern/system_page.py:159
+msgid "Graphics"
+msgstr "Grafik"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:219
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:322
-msgid "Signal Lantern"
-msgstr "Signal Lantern"
+#: src/signallantern/app.py:335 src/signallantern/app.py:537
+#: src/signallantern/window.py:38 src/signallantern/window.py:45
+#: src/signallantern/mini.py:42
+msgid "Disk"
+msgstr "Disk"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:226
+#: src/signallantern/app.py:376
+msgid "History deleted."
+msgstr "Historiken har tagits bort."
+
+#: src/signallantern/app.py:383
+msgid "Export history"
+msgstr "Exportera historik"
+
+#: src/signallantern/app.py:395
+msgid "The history could not be exported."
+msgstr "Historiken kunde inte exporteras."
+
+#: src/signallantern/app.py:395
+msgid "History exported."
+msgstr "Historiken har exporterats."
+
+#: src/signallantern/app.py:465
+msgid "Watch the computer's health from the system tray"
+msgstr "Övervaka datorns hälsa från systemfältet"
+
+#: src/signallantern/app.py:476 src/signallantern/app.py:494
+msgid "Autostart could not be changed."
+msgstr "Automatisk start kunde inte ändras."
+
+#: src/signallantern/app.py:536 src/signallantern/window.py:37
+#: src/signallantern/window.py:56 src/signallantern/processes.py:80
+#: src/signallantern/processes.py:90 src/signallantern/mini.py:41
+msgid "Memory"
+msgstr "Minne"
+
+#: src/signallantern/app.py:548 src/signallantern/window.py:356
+#: src/signallantern/mini.py:42
+msgid "Temperature"
+msgstr "Temperatur"
+
+#: src/signallantern/app.py:552 src/signallantern/window.py:329
+msgid "Checking your system…"
+msgstr "Kontrollerar systemet…"
+
+#: src/signallantern/app.py:556
+msgid "Open Signal Lantern"
+msgstr "Öppna Signal Lantern"
+
+#: src/signallantern/app.py:557 src/signallantern/window.py:242
+#: src/signallantern/window.py:884
+msgid "Mini window"
+msgstr "Minifönster"
+
+#: src/signallantern/app.py:558 src/signallantern/window.py:237
+#: src/signallantern/window.py:877
 msgid "Check again now"
 msgstr "Kontrollera igen nu"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:227
-msgid "Run all health checks immediately"
-msgstr "Kör alla hälsokontroller direkt"
+#: src/signallantern/app.py:559 src/signallantern/window.py:247
+#: src/signallantern/window.py:889 src/signallantern/window.py:911
+msgid "Preferences"
+msgstr "Inställningar"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:252
-msgid "System health summary"
-msgstr "Systemhälsans sammanfattning"
+#: src/signallantern/app.py:561 src/signallantern/window.py:250
+#: src/signallantern/window.py:890
+msgid "Quit"
+msgstr "Avsluta"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:252
-msgid "Current system health and the most important active problems."
-msgstr "Nuvarande systemhälsa och de viktigaste aktiva problemen."
+#: src/signallantern/app.py:598
+msgid "Diagnostics copied to the clipboard."
+msgstr "Diagnostik kopierad till urklipp."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:276
-msgid "Changes since last check"
-msgstr "Ändringar sedan senaste kontrollen"
+#: src/signallantern/app.py:616
+msgid "The health check failed. Please try again."
+msgstr "Hälsokontrollen misslyckades. Försök igen."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:287
+#: src/signallantern/app.py:651 src/signallantern/window.py:701
+msgid "New issues"
+msgstr "Nya problem"
+
+#: src/signallantern/app.py:653 src/signallantern/window.py:703
+msgid "Resolved issues"
+msgstr "Lösta problem"
+
+#: src/signallantern/window.py:28
+msgid "Live"
+msgstr "Realtid"
+
+#: src/signallantern/window.py:29
+msgid "1 hour"
+msgstr "1 timme"
+
+#: src/signallantern/window.py:30
+msgid "24 hours"
+msgstr "24 timmar"
+
+#: src/signallantern/window.py:31
+msgid "7 days"
+msgstr "7 dagar"
+
+#: src/signallantern/window.py:32
+msgid "30 days"
+msgstr "30 dagar"
+
+#: src/signallantern/window.py:36 src/signallantern/window.py:38
+#: src/signallantern/window.py:43
+msgid "CPU"
+msgstr "CPU"
+
+#: src/signallantern/window.py:37 src/signallantern/window.py:374
+msgid "Swap"
+msgstr "Växling"
+
+#: src/signallantern/window.py:38 src/signallantern/window.py:225
+#: src/signallantern/window.py:881
+msgid "Temperatures"
+msgstr "Temperaturer"
+
+#: src/signallantern/window.py:39
+msgid "Network traffic"
+msgstr "Nätverkstrafik"
+
+#: src/signallantern/window.py:39 src/signallantern/window.py:554
+msgid "Download"
+msgstr "Hämtning"
+
+#: src/signallantern/window.py:39 src/signallantern/window.py:554
+msgid "Upload"
+msgstr "Sändning"
+
+#: src/signallantern/window.py:40
+msgid "Disk activity"
+msgstr "Diskaktivitet"
+
+#: src/signallantern/window.py:40 src/signallantern/window.py:547
+msgid "Read"
+msgstr "Läsning"
+
+#: src/signallantern/window.py:40 src/signallantern/window.py:548
+msgid "Write"
+msgstr "Skrivning"
+
+#: src/signallantern/window.py:41
+msgid "Response time"
+msgstr "Svarstid"
+
+#: src/signallantern/window.py:41 src/signallantern/window.py:42
+msgid "Internet"
+msgstr "Internet"
+
+#: src/signallantern/window.py:42
+msgid "Packet loss"
+msgstr "Paketförlust"
+
+#: src/signallantern/window.py:43
+msgid "Power use"
+msgstr "Strömförbrukning"
+
+#: src/signallantern/window.py:43 src/signallantern/system_page.py:158
+msgid "Whole computer"
+msgstr "Hela datorn"
+
+#: src/signallantern/window.py:44
+msgid "Graphics load"
+msgstr "Grafikbelastning"
+
+#: src/signallantern/window.py:45
+msgid "Disk space used"
+msgstr "Använt diskutrymme"
+
+#: src/signallantern/window.py:46 src/signallantern/window.py:57
+msgid "Battery"
+msgstr "Batteri"
+
+#: src/signallantern/window.py:56
+msgid "Disks"
+msgstr "Diskar"
+
+#: src/signallantern/window.py:57 src/signallantern/window.py:63
+msgid "Network"
+msgstr "Nätverk"
+
+#: src/signallantern/window.py:57
+msgid "Motherboard and other"
+msgstr "Moderkort och övrigt"
+
+#: src/signallantern/window.py:63
+msgid "Wi-Fi"
+msgstr "Wi‑Fi"
+
+#: src/signallantern/window.py:63
+msgid "Gateway"
+msgstr "Gateway"
+
+#: src/signallantern/window.py:64
+msgid "DNS"
+msgstr "DNS"
+
+#: src/signallantern/window.py:64
+msgid "Audio"
+msgstr "Ljud"
+
+#: src/signallantern/window.py:64
+msgid "Power"
+msgstr "Ström"
+
+#: src/signallantern/window.py:140
+msgid "What you can try"
+msgstr "Det här kan du prova"
+
+#: src/signallantern/window.py:151 src/signallantern/window.py:243
+#: src/signallantern/window.py:878
+msgid "Copy diagnostics"
+msgstr "Kopiera diagnostik"
+
+#: src/signallantern/window.py:151
+msgid "Copy full diagnostic report to clipboard"
+msgstr "Kopiera fullständig diagnostikrapport till urklipp"
+
+#: src/signallantern/window.py:155
+msgid "For 1 hour"
+msgstr "I 1 timme"
+
+#: src/signallantern/window.py:155
+msgid "For 1 day"
+msgstr "I 1 dag"
+
+#: src/signallantern/window.py:155
+msgid "For 1 week"
+msgstr "I 1 vecka"
+
+#: src/signallantern/window.py:155
+msgid "Until I turn it on again"
+msgstr "Tills jag slår på den igen"
+
+#: src/signallantern/window.py:159
+msgid "Mute"
+msgstr "Tysta"
+
+#: src/signallantern/window.py:160
+msgid "Hide this warning. It is still written to the event log."
+msgstr "Dölj den här varningen. Den skrivs ändå till händelseloggen."
+
+#: src/signallantern/window.py:163
+msgid "Show technical details"
+msgstr "Visa tekniska detaljer"
+
+#: src/signallantern/window.py:170
+msgid "Seen"
+msgstr "Sedd"
+
+#: src/signallantern/window.py:182
+msgid "Choose when to warn"
+msgstr "Välj när varningen ska komma"
+
+#: src/signallantern/window.py:223 src/signallantern/window.py:879
 msgid "Overview"
 msgstr "Översikt"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:288
-msgid ""
-"Beginner-friendly issue explanations with advanced details when you want "
-"them."
-msgstr ""
-"Nybörjarvänliga förklaringar med tekniska detaljer när du vill ha dem."
+#: src/signallantern/window.py:224 src/signallantern/window.py:880
+msgid "Graphs"
+msgstr "Grafer"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:295
-msgid "Active issues"
-msgstr "Aktiva problem"
+#: src/signallantern/window.py:227 src/signallantern/window.py:882
+msgid "System"
+msgstr "System"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:295
-msgid "Problem cards with plain-language explanations and suggested fixes."
-msgstr "Problemkort med enkla förklaringar och föreslagna lösningar."
+#: src/signallantern/window.py:228 src/signallantern/window.py:883
+msgid "Events"
+msgstr "Händelser"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:304
-msgid "System details"
-msgstr "Systemdetaljer"
+#: src/signallantern/window.py:235
+msgid "Run all health checks immediately"
+msgstr "Kör alla hälsokontroller direkt"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:305
-msgid "Quick health strip for advanced users."
-msgstr "Snabb hälsoremsa för avancerade användare."
+#: src/signallantern/window.py:241 src/signallantern/window.py:254
+#: src/signallantern/window.py:256
+msgid "Minimize to system tray"
+msgstr "Minimera till systemfältet"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:313
-msgid "Unknown"
-msgstr "Okänt"
+#: src/signallantern/window.py:244
+msgid "Export history…"
+msgstr "Exportera historik…"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:318
-msgid "About"
-msgstr "Om"
-
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:323
-msgid "Explains common network and system problems in plain language"
-msgstr "Förklarar vanliga nätverks- och systemproblem på begriplig svenska"
-
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:328
+#: src/signallantern/window.py:248 src/signallantern/window.py:872
 msgid "Keyboard shortcuts"
 msgstr "Tangentbordsgenvägar"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:329
-msgid "Ctrl+R checks again, Ctrl+Shift+C copies diagnostics"
-msgstr "Ctrl+R kör kontroller igen, Ctrl+Skift+C kopierar diagnostik"
+#: src/signallantern/window.py:249
+msgid "About Signal Lantern"
+msgstr "Om Signal Lantern"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:333
-msgid "Start automatically after login"
-msgstr "Starta automatiskt efter inloggning"
+#: src/signallantern/window.py:253
+msgid "Main menu"
+msgstr "Huvudmeny"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:336
-msgid "Enable"
-msgstr "Aktivera"
+#: src/signallantern/window.py:299
+msgid "Active issues"
+msgstr "Aktiva problem"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:338
-msgid "Disable"
-msgstr "Inaktivera"
+#: src/signallantern/window.py:300
+msgid "Problem cards with plain-language explanations and suggested fixes."
+msgstr "Problemkort med enkla förklaringar och föreslagna lösningar."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:350
+#: src/signallantern/window.py:304 src/signallantern/window.py:964
+msgid "Show again"
+msgstr "Visa igen"
+
+#: src/signallantern/window.py:324
+msgid "status"
+msgstr "status"
+
+#: src/signallantern/window.py:330
+msgid "The first check takes a few seconds."
+msgstr "Den första kontrollen tar några sekunder."
+
+#: src/signallantern/window.py:349
+msgid "cpu"
+msgstr "cpu"
+
+#: src/signallantern/window.py:358
+msgid "Load on each processor core"
+msgstr "Belastning på varje processorkärna"
+
+#: src/signallantern/window.py:367
+msgid "mem"
+msgstr "minne"
+
+#: src/signallantern/window.py:371
+msgid "Used"
+msgstr "Använt"
+
+#: src/signallantern/window.py:372
+msgid "Available"
+msgstr "Tillgängligt"
+
+#: src/signallantern/window.py:373
+msgid "Cached"
+msgstr "Cache"
+
+#: src/signallantern/window.py:381
+msgid "disks"
+msgstr "diskar"
+
+#: src/signallantern/window.py:392
+msgid "net"
+msgstr "nät"
+
+#: src/signallantern/window.py:402
+msgid "temp"
+msgstr "temp"
+
+#: src/signallantern/window.py:405
+msgid "No sensor found"
+msgstr "Ingen sensor hittades"
+
+#: src/signallantern/window.py:413
+msgid "Time range"
+msgstr "Tidsperiod"
+
+#: src/signallantern/window.py:428
+msgid ""
+"Shaded areas show the lowest and highest values. Gaps mean the app was not "
+"running. Click a graph to see what happened then."
+msgstr ""
+"Skuggade ytor visar lägsta och högsta värdet. Luckor betyder att programmet "
+"inte var igång. Klicka i en graf för att se vad som hände då."
+
+#: src/signallantern/window.py:437
+msgid "No temperature sensors found"
+msgstr "Inga temperatursensorer hittades"
+
+#: src/signallantern/window.py:438
+msgid ""
+"Virtual machines usually have none. On a real computer, install lm-sensors "
+"and run sensors-detect to find more."
+msgstr ""
+"Virtuella maskiner saknar oftast sensorer. På en riktig dator kan du "
+"installera lm-sensors och köra sensors-detect för att hitta fler."
+
+#: src/signallantern/window.py:445
+msgid ""
+"The small figures show the lowest and highest value since the app started."
+msgstr ""
+"De små siffrorna visar lägsta och högsta värdet sedan programmet startade."
+
+#: src/signallantern/window.py:453
+msgid "No events yet"
+msgstr "Inga händelser ännu"
+
+#: src/signallantern/window.py:454
+msgid ""
+"Problems that come and go are listed here, so you can see what happened "
+"while you were away."
+msgstr ""
+"Problem som kommer och går listas här, så att du kan se vad som hände medan "
+"du var borta."
+
+#: src/signallantern/window.py:511
+#, python-brace-format
+msgid "up {time}"
+msgstr "igång {time}"
+
+#: src/signallantern/window.py:524
+msgid "Load average"
+msgstr "Medelbelastning"
+
+#: src/signallantern/window.py:541
+#, python-brace-format
+msgid "{free} free"
+msgstr "{free} ledigt"
+
+#: src/signallantern/window.py:558
+#, python-brace-format
+msgid "peak {rate}"
+msgstr "högst {rate}"
+
+#: src/signallantern/window.py:566 src/signallantern/window.py:625
+msgid "rpm"
+msgstr "v/min"
+
+#. Translators: short units for days, hours and minutes, separated by commas
+#: src/signallantern/window.py:582
+msgid "d,h,min"
+msgstr "d,tim,min"
+
+#: src/signallantern/window.py:643
+msgid "Fans"
+msgstr "Fläktar"
+
+#: src/signallantern/window.py:657
+msgid "Event log"
+msgstr "Händelselogg"
+
+#: src/signallantern/window.py:658
+msgid "Newest first"
+msgstr "Nyast först"
+
+#: src/signallantern/window.py:668 src/signallantern/window.py:750
+msgid "Critical"
+msgstr "Kritiskt"
+
+#: src/signallantern/window.py:668 src/signallantern/window.py:749
+msgid "Warning"
+msgstr "Varning"
+
+#: src/signallantern/window.py:672
+msgid "Ongoing"
+msgstr "Pågår"
+
+#: src/signallantern/window.py:672
+msgid "Resolved"
+msgstr "Löst"
+
+#: src/signallantern/window.py:680
 msgid "Everything looks fine"
 msgstr "Allt ser bra ut"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:352
+#: src/signallantern/window.py:681
 msgid ""
 "Signal Lantern will let you know if it spots a network or system problem."
 msgstr ""
 "Signal Lantern säger till om den hittar ett nätverks- eller systemproblem."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:355
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:635
+#: src/signallantern/window.py:685 src/signallantern/checks.py:785
 msgid "Critical issue detected"
 msgstr "Kritiskt problem upptäckt"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:355
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:636
+#: src/signallantern/window.py:685 src/signallantern/checks.py:786
 msgid "Needs attention"
 msgstr "Behöver uppmärksamhet"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:358
+#: src/signallantern/window.py:693
 msgid "Last checked"
 msgstr "Senast kontrollerad"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:363
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:375
+#: src/signallantern/window.py:695
+#, python-brace-format
+msgid "{count} active issue"
+msgid_plural "{count} active issues"
+msgstr[0] "{count} aktivt problem"
+msgstr[1] "{count} aktiva problem"
+
+#: src/signallantern/window.py:696
 msgid "No active issues"
 msgstr "Inga aktiva problem"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:376
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:632
-msgid "Your system looks healthy."
-msgstr "Ditt system verkar må bra."
+#: src/signallantern/window.py:719 src/signallantern/checks.py:837
+msgid "Muted"
+msgstr "Tystat"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:408
-msgid "Enabled"
-msgstr "Aktiverad"
+#: src/signallantern/window.py:748
+msgid "Healthy"
+msgstr "Friskt"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:408
-msgid "Disabled"
-msgstr "Inaktiverad"
+#: src/signallantern/window.py:755
+msgid "Open Network Settings"
+msgstr "Öppna nätverksinställningar"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:420
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:458
-msgid "What you can try"
-msgstr "Det här kan du prova"
+#: src/signallantern/window.py:756
+msgid "Open System Monitor"
+msgstr "Öppna systemövervakning"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:449
-msgid "Severity"
-msgstr "Allvarlighetsgrad"
+#: src/signallantern/window.py:757
+msgid "Open Disk Usage Analyzer"
+msgstr "Öppna diskanalys"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:478
-msgid "Copy diagnostics"
-msgstr "Kopiera diagnostik"
+#: src/signallantern/window.py:758 src/signallantern/system_page.py:145
+msgid "Open the software updater"
+msgstr "Öppna programuppdateraren"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:479
-msgid "Copy full diagnostic report to clipboard"
-msgstr "Kopiera fullständig diagnostikrapport till urklipp"
-
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:484
-msgid "Show technical details"
-msgstr "Visa tekniska detaljer"
-
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:485
-msgid "Show technical details (press Enter or Space)"
-msgstr "Visa tekniska detaljer (tryck Enter eller blanksteg)"
-
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:498
-msgid "Seen"
-msgstr "Sedd"
-
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/app.py:534
+#: src/signallantern/window.py:772
 msgid "No suitable desktop helper was found for this action."
 msgstr "Ingen passande skrivbordshjälpare hittades för den här åtgärden."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:96
+#: src/signallantern/window.py:788
+msgid "Programs using the most"
+msgstr "Program som använde mest"
+
+#: src/signallantern/window.py:801
+msgid "Remembering programs is turned off in Preferences."
+msgstr "Att komma ihåg program är avstängt i inställningarna."
+
+#: src/signallantern/window.py:803
+msgid ""
+"No program data for this time. It is saved once a minute and kept for 8 "
+"days."
+msgstr ""
+"Det finns inga programdata för den här tiden. De sparas en gång i minuten "
+"och behålls i 8 dagar."
+
+#: src/signallantern/window.py:806 src/signallantern/window.py:979
+msgid "Measurements"
+msgstr "Mätvärden"
+
+#: src/signallantern/window.py:823
+msgid "Problems at the time"
+msgstr "Problem vid tillfället"
+
+#: src/signallantern/window.py:845
+#, python-brace-format
+msgid "When should {sensor} warn?"
+msgstr "När ska {sensor} varna?"
+
+#: src/signallantern/window.py:846
+msgid ""
+"The warning comes when the temperature has stayed above the limit for half a"
+" minute."
+msgstr ""
+"Varningen kommer när temperaturen har legat över gränsen i en halv minut."
+
+#: src/signallantern/window.py:854 src/signallantern/window.py:1003
+#: src/signallantern/processes.py:197
+msgid "Cancel"
+msgstr "Avbryt"
+
+#: src/signallantern/window.py:855
+msgid "Automatic"
+msgstr "Automatiskt"
+
+#: src/signallantern/window.py:856
+msgid "Save"
+msgstr "Spara"
+
+#: src/signallantern/window.py:885 src/signallantern/processes.py:64
+msgid "Search processes"
+msgstr "Sök processer"
+
+#: src/signallantern/window.py:886
+msgid "Show processes as a tree"
+msgstr "Visa processer som träd"
+
+#: src/signallantern/window.py:887
+msgid "End the selected process"
+msgstr "Avsluta den valda processen"
+
+#: src/signallantern/window.py:888 src/signallantern/mini.py:30
+msgid "Close window"
+msgstr "Stäng fönstret"
+
+#: src/signallantern/window.py:903
+msgid "Explains common network and system problems in plain language"
+msgstr "Förklarar vanliga nätverks- och systemproblem på begriplig svenska"
+
+#: src/signallantern/window.py:929
+msgid "Appearance"
+msgstr "Utseende"
+
+#: src/signallantern/window.py:931
+msgid "Theme"
+msgstr "Tema"
+
+#: src/signallantern/window.py:931
+msgid "Themes for btop are found automatically"
+msgstr "Teman för btop hittas automatiskt"
+
+#: src/signallantern/window.py:938
+msgid "Startup"
+msgstr "Start"
+
+#: src/signallantern/window.py:939
+msgid "Start automatically after login"
+msgstr "Starta automatiskt efter inloggning"
+
+#: src/signallantern/window.py:939
+msgid "Starts minimized, without opening the window"
+msgstr "Startar minimerat, utan att öppna fönstret"
+
+#: src/signallantern/window.py:942
+msgid "System tray"
+msgstr "Systemfält"
+
+#: src/signallantern/window.py:943
+msgid ""
+"No system tray was found. In GNOME you need the AppIndicator extension."
+msgstr "Inget systemfält hittades. I GNOME behövs tillägget AppIndicator."
+
+#: src/signallantern/window.py:944
+msgid "Show icon in the system tray"
+msgstr "Visa ikon i systemfältet"
+
+#: src/signallantern/window.py:944
+msgid "Small bars for CPU, memory and disk"
+msgstr "Små staplar för CPU, minne och disk"
+
+#: src/signallantern/window.py:947
+msgid "Show values next to the icon"
+msgstr "Visa värden bredvid ikonen"
+
+#: src/signallantern/window.py:947
+msgid "Works in GNOME and Ubuntu. Other desktops show them in the tooltip."
+msgstr ""
+"Fungerar i GNOME och Ubuntu. Andra skrivbord visar dem i verktygstipset."
+
+#: src/signallantern/window.py:949
+msgid "Include temperature"
+msgstr "Ta med temperatur"
+
+#: src/signallantern/window.py:950
+msgid "Keep running when the window is closed"
+msgstr "Fortsätt köra när fönstret stängs"
+
+#: src/signallantern/window.py:950
+msgid "The window is minimized to the system tray"
+msgstr "Fönstret minimeras till systemfältet"
+
+#: src/signallantern/window.py:956
+msgid "Notifications"
+msgstr "Aviseringar"
+
+#: src/signallantern/window.py:957
+msgid "Notify me about problems"
+msgstr "Meddela mig om problem"
+
+#: src/signallantern/window.py:958
+msgid "Warn about high temperatures"
+msgstr "Varna för höga temperaturer"
+
+#: src/signallantern/window.py:958
+msgid "When a component stays near its limit for half a minute"
+msgstr "När en komponent ligger nära sin gräns i en halv minut"
+
+#: src/signallantern/window.py:960
+msgid "Warn about waiting security updates"
+msgstr "Varna för väntande säkerhetsuppdateringar"
+
+#: src/signallantern/window.py:963
+msgid "Muted warnings"
+msgstr "Tystade varningar"
+
+#: src/signallantern/window.py:969
+msgid "Warning limits"
+msgstr "Varningsgränser"
+
+#: src/signallantern/window.py:969
+msgid "Temperature limits are set on the Temperatures page."
+msgstr "Temperaturgränser ställs in på sidan Temperaturer."
+
+#: src/signallantern/window.py:970
+msgid "Processor load, percent"
+msgstr "Processorbelastning, procent"
+
+#: src/signallantern/window.py:970
+msgid "Memory used, percent"
+msgstr "Använt minne, procent"
+
+#: src/signallantern/window.py:971
+msgid "Disk space used, percent"
+msgstr "Använt diskutrymme, procent"
+
+#: src/signallantern/window.py:979
+msgid "History is stored only on this computer."
+msgstr "Historiken lagras bara på den här datorn."
+
+#: src/signallantern/window.py:980
+msgid "Remember which programs use the most"
+msgstr "Kom ihåg vilka program som använder mest"
+
+#: src/signallantern/window.py:981
+msgid ""
+"Lets you click a graph and see the cause. Only program names are saved."
+msgstr "Då kan du klicka i en graf och se orsaken. Bara programnamn sparas."
+
+#: src/signallantern/window.py:983
+msgid "Temperature unit"
+msgstr "Temperaturenhet"
+
+#: src/signallantern/window.py:988
+msgid "Days of history to keep"
+msgstr "Antal dagar att spara historik"
+
+#: src/signallantern/window.py:992
+msgid "Delete all history"
+msgstr "Ta bort all historik"
+
+#: src/signallantern/window.py:992
+msgid "Graphs and the event log"
+msgstr "Grafer och händelselogg"
+
+#: src/signallantern/window.py:993
+msgid "Delete…"
+msgstr "Ta bort…"
+
+#: src/signallantern/window.py:1001
+msgid "Delete all history?"
+msgstr "Ta bort all historik?"
+
+#: src/signallantern/window.py:1002
+msgid ""
+"Saved measurements and the event log are removed. This cannot be undone."
+msgstr ""
+"Sparade mätvärden och händelseloggen tas bort. Det går inte att ångra."
+
+#: src/signallantern/window.py:1004
+msgid "Delete"
+msgstr "Ta bort"
+
+#: src/signallantern/charts.py:211
+msgid "now"
+msgstr "nu"
+
+#: src/signallantern/charts.py:249
+msgid "Collecting data…"
+msgstr "Samlar in data…"
+
+#: src/signallantern/checks.py:113
 msgid "No network connection"
 msgstr "Ingen nätverksanslutning"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:97
+#: src/signallantern/checks.py:114
 msgid ""
 "Your computer does not seem to be connected to Wi-Fi or wired Ethernet right"
 " now."
 msgstr ""
 "Datorn verkar inte vara ansluten till Wi‑Fi eller kabelnätverk just nu."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:99
+#: src/signallantern/checks.py:116
 msgid "Check that Wi-Fi is turned on."
 msgstr "Kontrollera att Wi‑Fi är aktiverat."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:100
+#: src/signallantern/checks.py:117
 msgid "Reconnect to your wireless network."
 msgstr "Anslut till ditt trådlösa nätverk igen."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:101
+#: src/signallantern/checks.py:118
 msgid "Plug in the network cable if you use wired internet."
 msgstr "Anslut nätverkskabeln om du använder kabelanslutning."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:110
+#: src/signallantern/checks.py:127
 msgid "Open network settings and reconnect to get back online."
 msgstr "Öppna nätverksinställningarna och anslut igen för att komma online."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:119
+#: src/signallantern/checks.py:136
 msgid "Sign-in required on this network"
 msgstr "Inloggning krävs på det här nätverket"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:120
+#: src/signallantern/checks.py:137
 msgid ""
 "This network likely wants you to open a browser and sign in before the "
 "internet works normally."
@@ -233,55 +827,55 @@ msgstr ""
 "Det här nätverket vill troligen att du öppnar en webbläsare och loggar in "
 "innan internet fungerar normalt."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:122
+#: src/signallantern/checks.py:139
 msgid "Open a web browser and wait a moment for a sign-in page."
 msgstr "Öppna en webbläsare och vänta en stund på en inloggningssida."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:123
+#: src/signallantern/checks.py:140
 msgid ""
 "If nothing appears, try visiting a simple website that starts with http://."
 msgstr ""
 "Om inget visas, prova att besöka en enkel webbplats som börjar med http://."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:124
+#: src/signallantern/checks.py:141
 msgid "After signing in, run the checks again."
 msgstr "Kör kontrollerna igen efter att du loggat in."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:133
+#: src/signallantern/checks.py:150
 msgid "Open a browser and complete the network sign-in page."
 msgstr "Öppna en webbläsare och slutför nätverkets inloggning."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:142
+#: src/signallantern/checks.py:159
 msgid "Wi-Fi is turned off"
 msgstr "Wi‑Fi är avstängt"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:143
+#: src/signallantern/checks.py:160
 msgid ""
 "Your computer has Wi-Fi hardware, but wireless networking is currently "
 "switched off."
 msgstr "Datorn har Wi‑Fi-hårdvara, men trådlöst nätverk är avstängt just nu."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:145
+#: src/signallantern/checks.py:162
 msgid "Turn Wi-Fi on from the system menu or network settings."
 msgstr "Slå på Wi‑Fi från systemmenyn eller nätverksinställningarna."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:146
+#: src/signallantern/checks.py:163
 msgid "If airplane mode is enabled, turn it off."
 msgstr "Om flygplansläge är aktiverat, stäng av det."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:147
+#: src/signallantern/checks.py:164
 msgid "Run the checks again after reconnecting."
 msgstr "Kör kontrollerna igen efter återanslutning."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:156
+#: src/signallantern/checks.py:173
 msgid "Turn Wi-Fi back on to reconnect wirelessly."
 msgstr "Slå på Wi-Fi igen för att återansluta trådlöst."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:165
+#: src/signallantern/checks.py:182
 msgid "Wi-Fi hardware is blocked"
 msgstr "Wi‑Fi-hårdvaran är blockerad"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:166
+#: src/signallantern/checks.py:183
 msgid ""
 "Linux can see the Wi-Fi adapter, but the hardware itself looks switched off "
 "or blocked."
@@ -289,27 +883,27 @@ msgstr ""
 "Linux kan se Wi‑Fi-adaptern, men själva hårdvaran verkar vara avstängd eller"
 " blockerad."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:168
+#: src/signallantern/checks.py:185
 msgid "Check for a laptop Wi-Fi switch or airplane-mode key."
 msgstr "Leta efter en Wi‑Fi-knapp eller flygplanslägesknapp på datorn."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:169
+#: src/signallantern/checks.py:186
 msgid "Turn off airplane mode in the system menu."
 msgstr "Stäng av flygplansläge i systemmenyn."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:170
+#: src/signallantern/checks.py:187
 msgid "Restart once if the hardware switch state looks wrong."
 msgstr "Starta om en gång om hårdvarublockeringen verkar fel."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:178
+#: src/signallantern/checks.py:195
 msgid "Turn the Wi-Fi hardware back on to use wireless networking."
 msgstr "Slå på Wi-Fi-hårdvaran igen för att använda trådlöst nätverk."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:187
+#: src/signallantern/checks.py:204
 msgid "Wi-Fi adapter may be missing"
 msgstr "Wi‑Fi-adaptern kan saknas"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:188
+#: src/signallantern/checks.py:205
 msgid ""
 "Linux does not currently see a working Wi-Fi adapter, so wireless networking"
 " may need a driver or a reconnected adapter."
@@ -317,31 +911,31 @@ msgstr ""
 "Linux ser inte någon fungerande Wi‑Fi-adapter just nu, så trådlöst nätverk "
 "kan behöva en drivrutin eller att adaptern ansluts igen."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:190
+#: src/signallantern/checks.py:207
 msgid "If you use a USB Wi-Fi adapter, unplug it and plug it in again."
 msgstr ""
 "Om du använder en USB-baserad Wi‑Fi-adapter, koppla ur och anslut den igen."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:191
+#: src/signallantern/checks.py:208
 msgid "Open Additional Drivers and check whether Linux offers a Wi-Fi driver."
 msgstr ""
 "Öppna Ytterligare drivrutiner och se om Linux erbjuder en Wi‑Fi-drivrutin."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:192
+#: src/signallantern/checks.py:209
 msgid "If this is a laptop, restart once and see if Wi-Fi returns."
 msgstr ""
 "Om det här är en bärbar dator, starta om en gång och se om Wi‑Fi kommer "
 "tillbaka."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:201
+#: src/signallantern/checks.py:218
 msgid "Linux cannot find a working Wi-Fi adapter right now."
 msgstr "Linux hittar för närvarande ingen fungerande Wi-Fi-adapter."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:211
+#: src/signallantern/checks.py:228
 msgid "Weak Wi-Fi signal"
 msgstr "Svag Wi‑Fi-signal"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:212
+#: src/signallantern/checks.py:229
 msgid ""
 "Your wireless connection is active, but the signal is weak and may cause "
 "slow speeds or dropouts."
@@ -349,27 +943,27 @@ msgstr ""
 "Den trådlösa anslutningen är aktiv, men signalen är svag och kan ge låg "
 "hastighet eller avbrott."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:214
+#: src/signallantern/checks.py:231
 msgid "Move closer to the router or access point."
 msgstr "Flytta dig närmare routern eller accesspunkten."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:215
+#: src/signallantern/checks.py:232
 msgid "Reduce obstacles between your device and the router."
 msgstr "Minska hinder mellan enheten och routern."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:216
+#: src/signallantern/checks.py:233
 msgid "Use Ethernet for a more stable connection if possible."
 msgstr "Använd Ethernet för stabilare anslutning om det går."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:226
+#: src/signallantern/checks.py:243
 msgid "Move closer to the router or switch to a stronger connection."
 msgstr "Flytta dig närmare routern eller byt till en starkare anslutning."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:235
+#: src/signallantern/checks.py:252
 msgid "Router is not responding"
 msgstr "Routern svarar inte"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:236
+#: src/signallantern/checks.py:253
 msgid ""
 "Your computer is connected to the local network, but the default gateway is "
 "not replying."
@@ -377,69 +971,67 @@ msgstr ""
 "Datorn är ansluten till det lokala nätverket, men standard-gatewayen svarar "
 "inte."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:238
+#: src/signallantern/checks.py:255 src/signallantern/checks.py:373
 msgid "Restart the router if you can."
 msgstr "Starta om routern om du kan."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:239
+#: src/signallantern/checks.py:256
 msgid "Reconnect to your network connection."
 msgstr "Anslut till nätverket igen."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:240
+#: src/signallantern/checks.py:257
 msgid "Try another device on the same network to compare."
 msgstr "Prova en annan enhet på samma nätverk för att jämföra."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:249
+#: src/signallantern/checks.py:266
 msgid "Reconnect or troubleshoot the local network hardware."
 msgstr "Anslut igen eller felsök den lokala nätverksutrustningen."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:258
+#: src/signallantern/checks.py:275
 msgid "DNS lookups are slow"
 msgstr "DNS-uppslag är långsamma"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:259
+#: src/signallantern/checks.py:276
 msgid "The DNS server is answering, but lookups are slower than normal."
 msgstr "DNS-servern svarar, men uppslagen är långsammare än normalt."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:261
+#: src/signallantern/checks.py:278
 msgid "Wait a minute and try again in case the problem is temporary."
 msgstr "Vänta en minut och försök igen om problemet är tillfälligt."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:262
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:285
+#: src/signallantern/checks.py:279 src/signallantern/checks.py:302
 msgid "Switch DNS server in network settings if you know a better one."
 msgstr "Byt DNS-server i nätverksinställningarna om du vet en bättre."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:263
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:284
+#: src/signallantern/checks.py:280 src/signallantern/checks.py:301
 msgid "Restart the network connection or router."
 msgstr "Starta om nätverksanslutningen eller routern."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:272
+#: src/signallantern/checks.py:289
 msgid "Name lookups are slow, so websites may feel sluggish."
 msgstr "Namnuppslag är långsamma, så webbplatser kan kännas sega."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:281
+#: src/signallantern/checks.py:298
 msgid "DNS is failing"
 msgstr "DNS fungerar inte"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:282
+#: src/signallantern/checks.py:299
 msgid "The DNS server does not appear to be answering reliably."
 msgstr "DNS-servern verkar inte svara pålitligt."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:286
+#: src/signallantern/checks.py:303
 msgid "Try another network if websites still do not load."
 msgstr "Prova ett annat nätverk om webbplatser fortfarande inte laddar."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:295
+#: src/signallantern/checks.py:312
 msgid "Websites may fail to load until name resolution works again."
 msgstr "Webbplatser kan sluta ladda tills namnuppslag fungerar igen."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:304
+#: src/signallantern/checks.py:321
 msgid "Internet connection looks slow"
 msgstr "Internetanslutningen verkar långsam"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:305
+#: src/signallantern/checks.py:322
 msgid ""
 "Latency to a stable public target is higher than normal, so browsing, calls,"
 " or gaming may feel sluggish."
@@ -447,29 +1039,29 @@ msgstr ""
 "Latensen till ett stabilt publikt mål är högre än normalt, så surfning, "
 "samtal eller spel kan kännas sega."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:307
+#: src/signallantern/checks.py:324 src/signallantern/checks.py:372
 msgid "If you are on Wi-Fi, move closer to the router or try Ethernet."
 msgstr ""
 "Om du använder Wi‑Fi, flytta dig närmare routern eller prova Ethernet."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:308
+#: src/signallantern/checks.py:325
 msgid "Pause downloads, cloud sync, or streaming on this network."
 msgstr "Pausa hämtningar, molnsynk eller strömning på det här nätverket."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:309
+#: src/signallantern/checks.py:326
 msgid "Run the checks again in a minute to see if the slowdown is temporary."
 msgstr ""
 "Kör kontrollerna igen om en minut för att se om långsamheten är tillfällig."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:319
+#: src/signallantern/checks.py:336
 msgid "The internet connection looks slow right now."
 msgstr "Internetanslutningen verkar långsam just nu."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:328
+#: src/signallantern/checks.py:345
 msgid "Connection stability is uneven"
 msgstr "Anslutningen är ojämn"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:329
+#: src/signallantern/checks.py:346
 msgid ""
 "Latency is jumping around more than usual, which can cause choppy calls, "
 "buffering, or lag spikes."
@@ -477,30 +1069,54 @@ msgstr ""
 "Latensen hoppar mer än vanligt, vilket kan orsaka hackiga samtal, buffring "
 "eller laggspikar."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:331
+#: src/signallantern/checks.py:348
 msgid "If you are on Wi-Fi, reduce distance and interference if you can."
 msgstr "Om du använder Wi‑Fi, minska avstånd och störningar om du kan."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:332
+#: src/signallantern/checks.py:349
 msgid "Pause other network-heavy activity on this connection."
 msgstr "Pausa annan nätverkstung aktivitet på den här anslutningen."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:333
+#: src/signallantern/checks.py:350
 msgid ""
 "If the problem keeps happening, restart the router or try another network."
 msgstr ""
 "Om problemet fortsätter att hända, starta om routern eller prova ett annat "
 "nätverk."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:343
+#: src/signallantern/checks.py:360
 msgid "The connection is unstable and latency is bouncing around."
 msgstr "Anslutningen är instabil och latensen hoppar upp och ner."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:352
+#: src/signallantern/checks.py:369
+msgid "Data is getting lost on the way"
+msgstr "Data försvinner på vägen"
+
+#: src/signallantern/checks.py:370
+msgid ""
+"Some of the traffic to the internet never arrives. Calls and games may cut "
+"out and pages may load slowly."
+msgstr ""
+"En del av trafiken till internet kommer aldrig fram. Samtal och spel kan "
+"hacka och sidor kan laddas långsamt."
+
+#: src/signallantern/checks.py:374
+msgid ""
+"Look at packet loss under Graphs. If it keeps coming back, show the graph to"
+" your internet provider."
+msgstr ""
+"Titta på paketförlust under Grafer. Om det fortsätter kan du visa grafen för"
+" din internetleverantör."
+
+#: src/signallantern/checks.py:379
+msgid "Some of the traffic to the internet is getting lost."
+msgstr "En del av trafiken till internet försvinner."
+
+#: src/signallantern/checks.py:391
 msgid "High processor load"
 msgstr "Hög processorbelastning"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:353
+#: src/signallantern/checks.py:392
 msgid ""
 "Your system has been under heavy CPU load for a while. Apps may feel slow or"
 " unresponsive."
@@ -508,52 +1124,94 @@ msgstr ""
 "Systemet har haft hög CPU-belastning en stund. Appar kan kännas långsamma "
 "eller sega."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:355
+#: src/signallantern/checks.py:394
 msgid "Close apps you do not need."
 msgstr "Stäng appar du inte behöver."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:356
+#: src/signallantern/checks.py:395
 msgid "Check which process is using the CPU in System Monitor."
 msgstr "Kontrollera vilken process som använder CPU i Systemövervakning."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:357
+#: src/signallantern/checks.py:396
 msgid "Restart the system if the load does not drop."
 msgstr "Starta om systemet om belastningen inte går ned."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:366
+#: src/signallantern/checks.py:405
 msgid "Close a few heavy apps or inspect System Monitor."
 msgstr "Stäng några tunga appar eller öppna Systemövervakning."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:375
+#: src/signallantern/checks.py:416
+msgid "Hardware is running hot"
+msgstr "Hårdvaran är varm"
+
+#: src/signallantern/checks.py:417
+msgid ""
+"A component is dangerously hot. The computer may slow down or switch itself "
+"off to protect the hardware."
+msgstr ""
+"En komponent är farligt varm. Datorn kan bli långsam eller stänga av sig "
+"själv för att skydda hårdvaran."
+
+#: src/signallantern/checks.py:419
+msgid ""
+"A component has been close to its temperature limit for a while. The "
+"computer may slow down to cool off."
+msgstr ""
+"En komponent har legat nära sin temperaturgräns ett tag. Datorn kan bli "
+"långsammare för att svalna."
+
+#: src/signallantern/checks.py:421
+msgid ""
+"Make sure the air vents are not blocked. Do not use a laptop on a bed or "
+"sofa."
+msgstr ""
+"Se till att luftintagen inte är blockerade. Använd inte en bärbar dator i "
+"sängen eller soffan."
+
+#: src/signallantern/checks.py:422
+msgid "Close demanding apps or games and let the computer cool down."
+msgstr "Stäng krävande program eller spel och låt datorn svalna."
+
+#: src/signallantern/checks.py:423
+msgid "If it keeps happening, clean dust from fans and vents."
+msgstr "Om det fortsätter, rensa fläktar och luftintag från damm."
+
+#: src/signallantern/checks.py:430
+msgid ""
+"Check the air vents and close demanding apps so the computer can cool down."
+msgstr ""
+"Kontrollera luftintagen och stäng krävande program så att datorn kan svalna."
+
+#: src/signallantern/checks.py:439
 msgid "System is low on memory"
 msgstr "Systemet har lite minne kvar"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:376
+#: src/signallantern/checks.py:440
 msgid "Available memory is running low. Apps may freeze or swap heavily."
 msgstr ""
 "Tillgängligt minne börjar ta slut. Appar kan frysa eller swappa mycket."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:378
+#: src/signallantern/checks.py:442
 msgid "Close large apps or browser tabs you do not need."
 msgstr "Stäng stora appar eller webbläsarflikar du inte behöver."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:379
+#: src/signallantern/checks.py:443
 msgid "Restart heavy apps that may be leaking memory."
 msgstr "Starta om tunga appar som kan läcka minne."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:380
+#: src/signallantern/checks.py:444
 msgid "Reboot if memory pressure stays high."
 msgstr "Starta om datorn om minnespressen består."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:390
+#: src/signallantern/checks.py:454
 msgid "Close a few large apps to keep the system responsive."
 msgstr "Stäng några stora appar för att hålla systemet responsivt."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:399
+#: src/signallantern/checks.py:463
 msgid "Disk space is running low"
 msgstr "Diskutrymmet börjar ta slut"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:400
+#: src/signallantern/checks.py:464
 msgid ""
 "Your main disk is almost full. Downloads, updates, and apps may start "
 "failing."
@@ -561,27 +1219,27 @@ msgstr ""
 "Huvuddisken är nästan full. Hämtningar, uppdateringar och appar kan börja "
 "fallera."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:402
+#: src/signallantern/checks.py:466
 msgid "Delete large files you no longer need."
 msgstr "Ta bort stora filer du inte längre behöver."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:403
+#: src/signallantern/checks.py:467
 msgid "Empty the trash."
 msgstr "Töm papperskorgen."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:404
+#: src/signallantern/checks.py:468
 msgid "Move files to external or cloud storage."
 msgstr "Flytta filer till extern lagring eller molnlagring."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:414
+#: src/signallantern/checks.py:478
 msgid "Free some space so updates and downloads do not fail."
 msgstr "Frigör utrymme så att uppdateringar och hämtningar inte misslyckas."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:423
+#: src/signallantern/checks.py:487
 msgid "A restart is required"
 msgstr "En omstart krävs"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:424
+#: src/signallantern/checks.py:488
 msgid ""
 "Linux has pending updates or driver changes that will not fully apply until "
 "you restart the computer."
@@ -589,45 +1247,45 @@ msgstr ""
 "Linux har väntande uppdateringar eller drivrutinsändringar som inte börjar "
 "gälla fullt ut förrän du startar om datorn."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:426
+#: src/signallantern/checks.py:490
 msgid "Save your work and restart the computer when convenient."
 msgstr "Spara ditt arbete och starta om datorn när det passar."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:427
+#: src/signallantern/checks.py:491
 msgid "After restarting, run the checks again."
 msgstr "Kör kontrollerna igen efter omstart."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:428
+#: src/signallantern/checks.py:492
 msgid "If a device still does not work, check updates or Additional Drivers."
 msgstr ""
 "Om en enhet fortfarande inte fungerar, kontrollera uppdateringar eller "
 "Ytterligare drivrutiner."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:434
+#: src/signallantern/checks.py:498
 msgid "Restart the computer to finish applying updates or driver changes."
 msgstr ""
 "Starta om datorn för att slutföra uppdateringar eller drivrutinsändringar."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:443
+#: src/signallantern/checks.py:507
 msgid "Battery is running low"
 msgstr "Batteriet börjar ta slut"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:444
+#: src/signallantern/checks.py:508
 msgid ""
 "Your computer is on battery power and may shut down soon if you do not plug "
 "it in."
 msgstr ""
 "Datorn kör på batteri och kan snart stängas av om du inte ansluter laddaren."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:446
+#: src/signallantern/checks.py:510
 msgid "Plug in the charger as soon as you can."
 msgstr "Anslut laddaren så snart du kan."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:447
+#: src/signallantern/checks.py:511
 msgid "Save your work in case the battery runs out."
 msgstr "Spara ditt arbete om batteriet tar slut."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:448
+#: src/signallantern/checks.py:512
 msgid ""
 "Lower screen brightness or close heavy apps to stretch the battery a bit "
 "longer."
@@ -635,15 +1293,15 @@ msgstr ""
 "Sänk skärmens ljusstyrka eller stäng tunga appar för att få batteriet att "
 "räcka lite längre."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:456
+#: src/signallantern/checks.py:520
 msgid "Plug in the charger soon to avoid an unexpected shutdown."
 msgstr "Anslut laddaren snart för att undvika att datorn stängs av oväntat."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:465
+#: src/signallantern/checks.py:529
 msgid "System disk is read-only"
 msgstr "Systemdisken är skrivskyddad"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:466
+#: src/signallantern/checks.py:530
 msgid ""
 "Linux mounted the main filesystem as read-only, so saving files, updates, or"
 " app changes may fail."
@@ -651,33 +1309,33 @@ msgstr ""
 "Linux har monterat huvudfilsystemet som skrivskyddat, så sparande, "
 "uppdateringar eller appändringar kan misslyckas."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:468
+#: src/signallantern/checks.py:532
 msgid "Save any work you still can to another location."
 msgstr "Spara det arbete du kan till en annan plats."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:469
+#: src/signallantern/checks.py:533
 msgid ""
 "Restart the computer and check whether the disk becomes writable again."
 msgstr "Starta om datorn och kontrollera om disken blir skrivbar igen."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:470
+#: src/signallantern/checks.py:534
 msgid ""
 "If the problem returns, check the disk for errors or ask for technical help."
 msgstr ""
 "Om problemet kommer tillbaka, kontrollera disken efter fel eller be om "
 "teknisk hjälp."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:477
+#: src/signallantern/checks.py:541
 msgid "The main filesystem is read-only and may block saving or updates."
 msgstr ""
 "Huvudfilsystemet är skrivskyddat och kan hindra sparande eller "
 "uppdateringar."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:486
+#: src/signallantern/checks.py:550
 msgid "Boot partition is almost full"
 msgstr "Bootpartitionen är nästan full"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:487
+#: src/signallantern/checks.py:551
 msgid ""
 "The small boot partition is nearly full, so kernel or system updates may "
 "fail."
@@ -685,31 +1343,31 @@ msgstr ""
 "Den lilla bootpartitionen är nästan full, så kärn- eller systemuppdateringar"
 " kan misslyckas."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:489
+#: src/signallantern/checks.py:553
 msgid "Install any pending updates fully, then restart the computer."
 msgstr ""
 "Installera alla väntande uppdateringar helt och starta sedan om datorn."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:490
+#: src/signallantern/checks.py:554
 msgid "Remove old kernels or packages only if you know how, or ask for help."
 msgstr ""
 "Ta bara bort gamla kärnor eller paket om du vet hur, annars be om hjälp."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:491
+#: src/signallantern/checks.py:555
 msgid "If updates keep failing, check disk usage in /boot specifically."
 msgstr ""
 "Om uppdateringar fortsätter att misslyckas, kontrollera särskilt "
 "diskutrymmet i /boot."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:498
+#: src/signallantern/checks.py:562
 msgid "The boot partition is nearly full and updates may fail."
 msgstr "Startpartitionen är nästan full och uppdateringar kan misslyckas."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:507
+#: src/signallantern/checks.py:571
 msgid "Sound service is not responding"
 msgstr "Ljudtjänsten svarar inte"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:508
+#: src/signallantern/checks.py:572
 msgid ""
 "Linux audio services are not responding, so speakers and microphones may "
 "stop working until the sound stack comes back."
@@ -717,13 +1375,13 @@ msgstr ""
 "Linux ljudtjänster svarar inte. Högtalare och mikrofoner kan sluta fungera "
 "tills ljudtjänsterna är tillbaka."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:510
+#: src/signallantern/checks.py:574
 msgid ""
 "Log out and back in, or restart the computer if sound disappeared suddenly."
 msgstr ""
 "Logga ut och in igen, eller starta om datorn om ljudet plötsligt försvann."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:511
+#: src/signallantern/checks.py:575
 msgid ""
 "If you know how, restart PipeWire or PulseAudio from system settings or a "
 "terminal."
@@ -731,41 +1389,41 @@ msgstr ""
 "Starta om PipeWire eller PulseAudio från systeminställningarna eller en "
 "terminal om du vet hur du gör."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:512
+#: src/signallantern/checks.py:576
 msgid ""
 "Check whether another app is holding the sound device in a broken state."
 msgstr ""
 "Kontrollera om en annan app har lämnat ljudenheten i ett felaktigt "
 "tillstånd."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:519
+#: src/signallantern/checks.py:583
 msgid "The Linux sound service is not responding."
 msgstr "Ljudtjänsten i Linux svarar inte."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:528
+#: src/signallantern/checks.py:592
 msgid "No sound output device found"
 msgstr "Ingen ljudutgång hittades"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:529
+#: src/signallantern/checks.py:593
 msgid ""
 "Linux cannot currently find any speaker, headset, or other playback device."
 msgstr ""
 "Linux hittar för närvarande inga högtalare, hörlurar eller andra "
 "uppspelningsenheter."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:531
+#: src/signallantern/checks.py:595
 msgid ""
 "Make sure speakers, headphones, or HDMI audio are connected and powered on."
 msgstr ""
 "Kontrollera att högtalare, hörlurar eller HDMI-ljud är anslutna och "
 "påslagna."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:532
+#: src/signallantern/checks.py:596
 msgid "Open sound settings and check whether the output device appears there."
 msgstr ""
 "Öppna ljudinställningarna och kontrollera om utgångsenheten visas där."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:533
+#: src/signallantern/checks.py:597
 msgid ""
 "If audio hardware vanished after an update, restart the computer and check "
 "again."
@@ -773,31 +1431,31 @@ msgstr ""
 "Om ljudhårdvaran försvann efter en uppdatering, starta om datorn och "
 "kontrollera igen."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:540
+#: src/signallantern/checks.py:604
 msgid "No sound output device is available."
 msgstr "Ingen ljudutgång är tillgänglig."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:549
+#: src/signallantern/checks.py:613
 msgid "No microphone found"
 msgstr "Ingen mikrofon hittades"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:550
+#: src/signallantern/checks.py:614
 msgid "Linux cannot currently find any microphone or other recording device."
 msgstr ""
 "Linux hittar för närvarande ingen mikrofon eller annan inspelningsenhet."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:552
+#: src/signallantern/checks.py:616
 msgid "Reconnect the microphone, headset, or USB audio device if you use one."
 msgstr ""
 "Återanslut mikrofonen, headsetet eller USB-ljudenheten om du använder en "
 "sådan."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:553
+#: src/signallantern/checks.py:617
 msgid "Open sound settings and check whether an input device appears there."
 msgstr ""
 "Öppna ljudinställningarna och kontrollera om en ingångsenhet visas där."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:554
+#: src/signallantern/checks.py:618
 msgid ""
 "If the microphone disappeared after docking or undocking, restart audio apps"
 " and try again."
@@ -805,15 +1463,15 @@ msgstr ""
 "Om mikrofonen försvann när du anslöt eller kopplade från en "
 "dockningsstation, starta om ljudapparna och försök igen."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:561
+#: src/signallantern/checks.py:625
 msgid "No microphone or recording device is available."
 msgstr "Ingen mikrofon eller inspelningsenhet är tillgänglig."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:570
+#: src/signallantern/checks.py:634
 msgid "Sound output is muted"
 msgstr "Ljudutgången är avstängd"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:571
+#: src/signallantern/checks.py:635
 msgid ""
 "The current playback device is muted, so apps may look fine but still make "
 "no sound."
@@ -821,52 +1479,52 @@ msgstr ""
 "Den aktuella uppspelningsenheten är tystad. Appar kan därför se ut att "
 "fungera trots att inget ljud hörs."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:573
+#: src/signallantern/checks.py:637
 msgid "Unmute sound from the system menu or sound settings."
 msgstr "Slå på ljudet från systemmenyn eller ljudinställningarna."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:574
+#: src/signallantern/checks.py:638
 msgid "Check that the correct output device is selected."
 msgstr "Kontrollera att rätt utgångsenhet är vald."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:575
+#: src/signallantern/checks.py:639
 msgid "Raise the output volume if it is still set extremely low."
 msgstr "Höj utgångsvolymen om den fortfarande är mycket låg."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:582
+#: src/signallantern/checks.py:646
 msgid "Sound output is muted."
 msgstr "Ljudutgången är tystad."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:590
+#: src/signallantern/checks.py:654
 msgid "Sound volume is set to zero"
 msgstr "Ljudvolymen är noll"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:591
+#: src/signallantern/checks.py:655
 msgid ""
 "The playback device is active, but the output volume is currently zero."
 msgstr "Uppspelningsenheten är aktiv, men utgångsvolymen är noll."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:593
+#: src/signallantern/checks.py:657
 msgid "Raise the volume from the system menu or sound settings."
 msgstr "Höj volymen från systemmenyn eller ljudinställningarna."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:594
+#: src/signallantern/checks.py:658
 msgid "Check the app itself is not muted separately."
 msgstr "Kontrollera att appen inte är tystad separat."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:595
+#: src/signallantern/checks.py:659
 msgid "Verify the correct output device is selected."
 msgstr "Kontrollera att rätt utgångsenhet är vald."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:602
+#: src/signallantern/checks.py:666
 msgid "The active sound output volume is set to zero."
 msgstr "Den aktiva ljudutgångens volym är noll."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:611
+#: src/signallantern/checks.py:675
 msgid "Microphone is muted"
 msgstr "Mikrofonen är tystad"
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:612
+#: src/signallantern/checks.py:676
 msgid ""
 "The current recording device is muted, so calls or recordings may not hear "
 "you."
@@ -874,103 +1532,519 @@ msgstr ""
 "Den aktuella inspelningsenheten är tystad, så din röst kanske inte hörs i "
 "samtal eller inspelningar."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:614
+#: src/signallantern/checks.py:678
 msgid "Unmute the microphone in the system sound settings."
 msgstr "Slå på mikrofonen i systemets ljudinställningar."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:615
+#: src/signallantern/checks.py:679
 msgid "Check whether your headset or keyboard has a hardware mute switch."
 msgstr ""
 "Kontrollera om headsetet eller tangentbordet har en fysisk knapp för att "
 "tysta mikrofonen."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:616
+#: src/signallantern/checks.py:680
 msgid "Test the microphone again after unmuting it."
 msgstr "Testa mikrofonen igen när den har slagits på."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:623
+#: src/signallantern/checks.py:687
 msgid "The microphone is muted."
 msgstr "Mikrofonen är tystad."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:635
+#: src/signallantern/checks.py:703
+msgid "A disk is about to fail"
+msgstr "En disk är på väg att gå sönder"
+
+#: src/signallantern/checks.py:704
+msgid ""
+"The disk itself reports that it is failing. It may stop working at any time,"
+" and everything on it could be lost."
+msgstr ""
+"Disken rapporterar själv att den håller på att gå sönder. Den kan sluta "
+"fungera när som helst, och allt på den kan gå förlorat."
+
+#: src/signallantern/checks.py:706
+msgid "Back up your important files right now, to another disk or the cloud."
+msgstr ""
+"Säkerhetskopiera dina viktiga filer nu, till en annan disk eller molnet."
+
+#: src/signallantern/checks.py:707
+msgid "Replace the disk as soon as you can."
+msgstr "Byt ut disken så snart du kan."
+
+#: src/signallantern/checks.py:708
+msgid "Avoid large updates and heavy use until the files are safe."
+msgstr ""
+"Undvik stora uppdateringar och tung användning tills filerna är i säkerhet."
+
+#: src/signallantern/checks.py:712
+msgid "Back up your files now. A disk reports that it is failing."
+msgstr ""
+"Säkerhetskopiera filerna nu. En disk rapporterar att den håller på att gå "
+"sönder."
+
+#: src/signallantern/checks.py:720
+msgid "A disk is wearing out"
+msgstr "En disk börjar bli utsliten"
+
+#: src/signallantern/checks.py:721
+msgid ""
+"The disk still works, but it has damaged areas or has used up most of its "
+"expected life."
+msgstr ""
+"Disken fungerar fortfarande, men den har skadade områden eller har förbrukat"
+" det mesta av sin förväntade livslängd."
+
+#: src/signallantern/checks.py:723
+msgid "Make sure you have a recent backup."
+msgstr "Se till att du har en färsk säkerhetskopia."
+
+#: src/signallantern/checks.py:724
+msgid "Plan to replace the disk."
+msgstr "Planera för att byta ut disken."
+
+#: src/signallantern/checks.py:725
+msgid "Look at the System page now and then to see if it gets worse."
+msgstr "Titta på sidan System då och då för att se om det blir värre."
+
+#: src/signallantern/checks.py:729
+msgid "Check your backups. A disk is starting to wear out."
+msgstr "Kontrollera dina säkerhetskopior. En disk börjar bli utsliten."
+
+#: src/signallantern/checks.py:738
+msgid "A background service has stopped"
+msgstr "En bakgrundstjänst har stannat"
+
+#: src/signallantern/checks.py:739
+msgid ""
+"A program that should run in the background has crashed or could not start. "
+"Something may not work as it should."
+msgstr ""
+"Ett program som ska köras i bakgrunden har kraschat eller kunde inte starta."
+" Något kanske inte fungerar som det ska."
+
+#: src/signallantern/checks.py:741
+msgid "Open the System page to see which service it is and read its log."
+msgstr "Öppna sidan System för att se vilken tjänst det är och läsa loggen."
+
+#: src/signallantern/checks.py:742
+msgid "Restart the computer and see if it comes back."
+msgstr "Starta om datorn och se om felet kommer tillbaka."
+
+#: src/signallantern/checks.py:743
+msgid "If you do not miss anything, you can mute this warning."
+msgstr "Om du inte saknar något kan du tysta den här varningen."
+
+#: src/signallantern/checks.py:747
+msgid "Open Signal Lantern to see which service it is."
+msgstr "Öppna Signal Lantern för att se vilken tjänst det är."
+
+#: src/signallantern/checks.py:756
+msgid "Security updates are waiting"
+msgstr "Säkerhetsuppdateringar väntar"
+
+#: src/signallantern/checks.py:757
+msgid ""
+"There are updates that fix known security holes. Install them to keep the "
+"computer safe."
+msgstr ""
+"Det finns uppdateringar som rättar kända säkerhetshål. Installera dem för "
+"att hålla datorn säker."
+
+#: src/signallantern/checks.py:759
+msgid "Open the software updater and install the updates."
+msgstr "Öppna programuppdateraren och installera uppdateringarna."
+
+#: src/signallantern/checks.py:760
+msgid "Save your work first. Some updates need a restart."
+msgstr "Spara ditt arbete först. Vissa uppdateringar kräver omstart."
+
+#: src/signallantern/checks.py:765
+msgid "Open the software updater to install them."
+msgstr "Öppna programuppdateraren för att installera dem."
+
+#: src/signallantern/checks.py:782
+msgid "Your system looks healthy."
+msgstr "Ditt system verkar må bra."
+
+#: src/signallantern/checks.py:785
 msgid "Multiple issues need attention, including critical issues."
 msgstr "Flera problem behöver åtgärdas, däribland kritiska problem."
 
-#: /home/yeager/Dokument/ChatGPT/Ubuntu/signal-lantern-review/src/signallantern/checks.py:636
+#: src/signallantern/checks.py:786
 msgid "Multiple issues need attention."
 msgstr "Flera problem behöver åtgärdas."
 
-#~ msgid "Adapter missing"
-#~ msgstr "Adapter saknas"
+#: src/signallantern/checks.py:798
+msgid "Captive portal"
+msgstr "Inloggningsportal"
 
-#~ msgid "CPU"
-#~ msgstr "CPU"
+#: src/signallantern/checks.py:798
+msgid "Online"
+msgstr "Online"
 
-#~ msgid "Captive portal"
-#~ msgstr "Inloggningsportal"
+#: src/signallantern/checks.py:798
+msgid "Offline"
+msgstr "Offline"
 
-#~ msgid "Critical"
-#~ msgstr "Kritiskt"
+#: src/signallantern/checks.py:799
+msgid "N/A"
+msgstr "Ej tillämpligt"
+
+#: src/signallantern/checks.py:801
+msgid "Adapter missing"
+msgstr "Adapter saknas"
+
+#: src/signallantern/checks.py:803
+msgid "Hardware blocked"
+msgstr "Hårdvarublockerad"
+
+#: src/signallantern/checks.py:805
+msgid "Off"
+msgstr "Av"
+
+#: src/signallantern/checks.py:807
+msgid "Weak"
+msgstr "Svag"
+
+#: src/signallantern/checks.py:807
+msgid "OK"
+msgstr "OK"
+
+#: src/signallantern/checks.py:809
+msgid "Reachable"
+msgstr "Nåbar"
+
+#: src/signallantern/checks.py:809
+msgid "Unreachable"
+msgstr "Onåbar"
+
+#: src/signallantern/checks.py:809 src/signallantern/checks.py:810
+#: src/signallantern/checks.py:840 src/signallantern/system_page.py:20
+msgid "Unknown"
+msgstr "Okänt"
+
+#: src/signallantern/checks.py:810 src/signallantern/system_page.py:20
+msgid "Failing"
+msgstr "Fallerar"
+
+#: src/signallantern/checks.py:816
+msgid "Read-only"
+msgstr "Skrivskyddad"
+
+#: src/signallantern/checks.py:833
+msgid "Service down"
+msgstr "Tjänsten är nere"
+
+#: src/signallantern/checks.py:835
+msgid "No output"
+msgstr "Ingen utgång"
+
+#: src/signallantern/checks.py:842
+msgid "charging"
+msgstr "laddar"
+
+#: src/signallantern/checks.py:842
+msgid "battery"
+msgstr "batteri"
+
+#: src/signallantern/processes.py:54
+msgid "proc"
+msgstr "processer"
+
+#: src/signallantern/processes.py:62
+msgid "Search"
+msgstr "Sök"
+
+#: src/signallantern/processes.py:69
+msgid "Tree"
+msgstr "Träd"
+
+#: src/signallantern/processes.py:69
+msgid "Show which process started which"
+msgstr "Visa vilken process som startade vilken"
+
+#: src/signallantern/processes.py:78
+msgid "Sort processes by"
+msgstr "Sortera processer efter"
+
+#: src/signallantern/processes.py:89
+msgid "Program"
+msgstr "Program"
+
+#: src/signallantern/processes.py:89
+msgid "User"
+msgstr "Användare"
+
+#: src/signallantern/processes.py:97
+msgid "Processes using the most resources"
+msgstr "Processer som använder mest resurser"
+
+#: src/signallantern/processes.py:104
+msgid "No matching process"
+msgstr "Ingen process matchar"
+
+#: src/signallantern/processes.py:194
+#, python-brace-format
+msgid "End {name}?"
+msgstr "Avsluta {name}?"
+
+#: src/signallantern/processes.py:195
+#, python-brace-format
+msgid ""
+"Process {pid}, started by {user}. Unsaved work in the program may be lost. "
+"Force it only if it does not respond."
+msgstr ""
+"Process {pid}, startad av {user}. Osparat arbete i programmet kan gå "
+"förlorat. Tvinga bara om programmet inte svarar."
+
+#: src/signallantern/processes.py:198
+msgid "Force"
+msgstr "Tvinga"
+
+#: src/signallantern/processes.py:199
+msgid "End process"
+msgstr "Avsluta processen"
+
+#: src/signallantern/processes.py:211 src/signallantern/processes.py:216
+msgid "The process has already ended."
+msgstr "Processen har redan avslutats."
+
+#: src/signallantern/processes.py:218
+#, python-brace-format
+msgid "You do not have permission to end {name}."
+msgstr "Du har inte behörighet att avsluta {name}."
+
+#: src/signallantern/processes.py:220
+#, python-brace-format
+msgid "{name} was asked to quit."
+msgstr "{name} har ombetts att avsluta."
+
+#: src/signallantern/system_page.py:19
+msgid "Good"
+msgstr "Bra"
+
+#: src/signallantern/system_page.py:19
+msgid "Worn"
+msgstr "Sliten"
+
+#: src/signallantern/system_page.py:37
+msgid "Disk health"
+msgstr "Diskhälsa"
+
+#: src/signallantern/system_page.py:37
+msgid "Background services"
+msgstr "Bakgrundstjänster"
+
+#: src/signallantern/system_page.py:38
+msgid "Updates"
+msgstr "Uppdateringar"
+
+#: src/signallantern/system_page.py:38
+msgid "Battery and power"
+msgstr "Batteri och ström"
+
+#: src/signallantern/system_page.py:42
+msgid "Checking…"
+msgstr "Kontrollerar…"
+
+#: src/signallantern/system_page.py:64
+msgid ""
+"No disk reports its health. This is normal in a virtual machine. On a real "
+"computer, check that udisks2 is installed."
+msgstr ""
+"Ingen disk rapporterar sin hälsa. Det är normalt i en virtuell maskin. På en"
+" riktig dator kan du kontrollera att udisks2 är installerat."
+
+#: src/signallantern/system_page.py:77
+msgid "Life used"
+msgstr "Förbrukad livslängd"
+
+#: src/signallantern/system_page.py:82
+#, python-brace-format
+msgid "in use for {time}"
+msgstr "använd i {time}"
+
+#: src/signallantern/system_page.py:84
+#, python-brace-format
+msgid "{amount} written"
+msgstr "{amount} skrivet"
+
+#: src/signallantern/system_page.py:86
+#, python-brace-format
+msgid "{percent} spare area left"
+msgstr "{percent} reservutrymme kvar"
+
+#: src/signallantern/system_page.py:88
+#, python-brace-format
+msgid "{count} bad sectors"
+msgstr "{count} skadade sektorer"
+
+#: src/signallantern/system_page.py:90
+#, python-brace-format
+msgid "{count} read errors"
+msgstr "{count} läsfel"
+
+#: src/signallantern/system_page.py:92
+msgid "does not report its health"
+msgstr "rapporterar inte sin hälsa"
+
+#: src/signallantern/system_page.py:98
+msgid "Background services cannot be checked on this system."
+msgstr "Bakgrundstjänster kan inte kontrolleras på det här systemet."
+
+#: src/signallantern/system_page.py:101
+msgid "All background services are running as they should."
+msgstr "Alla bakgrundstjänster fungerar som de ska."
+
+#: src/signallantern/system_page.py:111
+msgid "Show log"
+msgstr "Visa logg"
+
+#: src/signallantern/system_page.py:121
+msgid "The log is empty, or you do not have permission to read it."
+msgstr "Loggen är tom, eller så har du inte behörighet att läsa den."
+
+#: src/signallantern/system_page.py:131
+msgid "Updates cannot be checked on this system."
+msgstr "Uppdateringar kan inte kontrolleras på det här systemet."
+
+#: src/signallantern/system_page.py:134
+msgid "Everything is up to date."
+msgstr "Allt är uppdaterat."
+
+#: src/signallantern/system_page.py:141
+#, python-brace-format
+msgid "{count} update is waiting"
+msgid_plural "{count} updates are waiting"
+msgstr[0] "{count} uppdatering väntar"
+msgstr[1] "{count} uppdateringar väntar"
+
+#: src/signallantern/system_page.py:143
+#, python-brace-format
+msgid "{count} of them fixes a security hole"
+msgid_plural "{count} of them fix security holes"
+msgstr[0] "{count} av dem rättar ett säkerhetshål"
+msgstr[1] "{count} av dem rättar säkerhetshål"
+
+#: src/signallantern/system_page.py:149
+msgid "Show packages"
+msgstr "Visa paket"
+
+#: src/signallantern/system_page.py:165
+msgid "Battery capacity lost"
+msgstr "Förlorad batterikapacitet"
+
+#: src/signallantern/system_page.py:169
+#, python-brace-format
+msgid "The battery has been charged {count} times."
+msgstr "Batteriet har laddats {count} gånger."
+
+#: src/signallantern/system_page.py:171
+msgid ""
+"Linux only lets administrators read the processor's power use. The README "
+"explains how to allow it."
+msgstr ""
+"Linux låter bara administratörer läsa processorns strömförbrukning. README "
+"förklarar hur du tillåter det."
+
+#: src/signallantern/mini.py:29
+msgid "Open the full window"
+msgstr "Öppna det stora fönstret"
+
+#~ msgid ""
+#~ "Shaded areas show the lowest and highest values. Gaps mean the app was not "
+#~ "running."
+#~ msgstr ""
+#~ "Skuggade ytor visar lägsta och högsta värdet. Luckor betyder att programmet "
+#~ "inte var igång."
+
+#, python-brace-format
+#~ msgid ""
+#~ "Process {pid}, started by {user}. Unsaved work in the program may be lost."
+#~ msgstr ""
+#~ "Process {pid}, startad av {user}. Osparat arbete i programmet kan gå "
+#~ "förlorat."
+
+#~ msgid "Connections and devices"
+#~ msgstr "Anslutningar och enheter"
+
+#~ msgid "Processor cores"
+#~ msgstr "Processorkärnor"
+
+#, python-brace-format
+#~ msgid "{count} cores"
+#~ msgstr "{count} kärnor"
+
+#, python-brace-format
+#~ msgid "{used} of {total}"
+#~ msgstr "{used} av {total}"
+
+#, python-brace-format
+#~ msgid "Running for {time}"
+#~ msgstr "Igång i {time}"
+
+#~ msgid "Autostart enabled."
+#~ msgstr "Automatisk start är aktiverad."
+
+#~ msgid "Autostart disabled."
+#~ msgstr "Automatisk start är inaktiverad."
+
+#~ msgid "Signal Lantern"
+#~ msgstr "Signal Lantern"
+
+#~ msgid "System health summary"
+#~ msgstr "Systemhälsans sammanfattning"
+
+#~ msgid "Current system health and the most important active problems."
+#~ msgstr "Nuvarande systemhälsa och de viktigaste aktiva problemen."
+
+#~ msgid "Changes since last check"
+#~ msgstr "Ändringar sedan senaste kontrollen"
+
+#~ msgid ""
+#~ "Beginner-friendly issue explanations with advanced details when you want "
+#~ "them."
+#~ msgstr ""
+#~ "Nybörjarvänliga förklaringar med tekniska detaljer när du vill ha dem."
+
+#~ msgid "System details"
+#~ msgstr "Systemdetaljer"
+
+#~ msgid "Quick health strip for advanced users."
+#~ msgstr "Snabb hälsoremsa för avancerade användare."
+
+#~ msgid "About"
+#~ msgstr "Om"
+
+#~ msgid "Ctrl+R checks again, Ctrl+Shift+C copies diagnostics"
+#~ msgstr "Ctrl+R kör kontroller igen, Ctrl+Skift+C kopierar diagnostik"
+
+#~ msgid "Enable"
+#~ msgstr "Aktivera"
+
+#~ msgid "Disable"
+#~ msgstr "Inaktivera"
+
+#~ msgid "Enabled"
+#~ msgstr "Aktiverad"
+
+#~ msgid "Disabled"
+#~ msgstr "Inaktiverad"
+
+#~ msgid "Severity"
+#~ msgstr "Allvarlighetsgrad"
+
+#~ msgid "Show technical details (press Enter or Space)"
+#~ msgstr "Visa tekniska detaljer (tryck Enter eller blanksteg)"
 
 #~ msgid "Current status"
 #~ msgstr "Nuvarande status"
 
-#~ msgid "DNS"
-#~ msgstr "DNS"
-
-#~ msgid "Disk"
-#~ msgstr "Disk"
-
-#~ msgid "Failing"
-#~ msgstr "Fallerar"
-
-#~ msgid "Gateway"
-#~ msgstr "Gateway"
-
-#~ msgid "Hardware blocked"
-#~ msgstr "Hårdvarublockerad"
-
-#~ msgid "Healthy"
-#~ msgstr "Friskt"
-
 #~ msgid "Issue details"
 #~ msgstr "Problemdetaljer"
 
-#~ msgid "Memory"
-#~ msgstr "Minne"
-
-#~ msgid "N/A"
-#~ msgstr "Ej tillämpligt"
-
-#~ msgid "Network"
-#~ msgstr "Nätverk"
-
-#~ msgid "OK"
-#~ msgstr "OK"
-
-#~ msgid "Off"
-#~ msgstr "Av"
-
-#~ msgid "Offline"
-#~ msgstr "Offline"
-
-#~ msgid "Online"
-#~ msgstr "Online"
-
-#~ msgid "Open Disk Usage Analyzer"
-#~ msgstr "Öppna diskanalys"
-
-#~ msgid "Open Network Settings"
-#~ msgstr "Öppna nätverksinställningar"
-
-#~ msgid "Open System Monitor"
-#~ msgstr "Öppna systemövervakning"
-
 #~ msgid "Re-run checks"
 #~ msgstr "Kör kontroller igen"
-
-#~ msgid "Reachable"
-#~ msgstr "Nåbar"
 
 #~ msgid "System health helper"
 #~ msgstr "Systemhjälp för hälsa och nätverk"
@@ -978,26 +2052,8 @@ msgstr "Flera problem behöver åtgärdas."
 #~ msgid "Technical details"
 #~ msgstr "Tekniska detaljer"
 
-#~ msgid "Unreachable"
-#~ msgstr "Onåbar"
-
-#~ msgid "Warning"
-#~ msgstr "Varning"
-
-#~ msgid "Weak"
-#~ msgstr "Svag"
-
 #~ msgid "What this means"
 #~ msgstr "Det här betyder"
 
-#~ msgid "Wi-Fi"
-#~ msgstr "Wi‑Fi"
-
 #~ msgid "issue"
 #~ msgstr "problem"
-
-#~ msgid "Power"
-#~ msgstr "Ström"
-
-#~ msgid "Read-only"
-#~ msgstr "Skrivskyddad"

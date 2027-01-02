@@ -29,6 +29,19 @@ Signal Lantern is built to be calm, readable, and honest. Beginners should get a
   - right-side health strip and about panel
 - Each issue card keeps beginner text first, then hides technical details inside an expander.
 
+### Measurements
+`src/signallantern/sensors.py`, `history.py`, `charts.py`
+
+- `HardwareSampler` reads `/proc` and `/sys` every 2 seconds (5 when the window is hidden) on a worker thread.
+- `History` shares that thread and stores minute averages in SQLite, rolled up to 15-minute averages.
+- Sustained heat is passed to the health engine, so it becomes an ordinary issue card and notification.
+
+### System tray
+`src/signallantern/tray.py`
+
+- Implements `org.kde.StatusNotifierItem` and `com.canonical.dbusmenu` with Gio, without extra dependencies.
+- The app only hides its window while a tray host is present, so it can never end up out of reach.
+
 ### 4. Localization layer
 `src/signallantern/i18n.py`, `po/sv.po`
 
@@ -45,7 +58,6 @@ Signal Lantern is built to be calm, readable, and honest. Beginners should get a
 ## Good next steps
 
 1. Replace the in-app translation map with real gettext `.mo` loading.
-2. Add richer system-details history and incident retention.
 3. Detect captive portal, packet loss, and low-battery conditions.
 4. Add Flatpak or Debian packaging proper.
 5. Add integration tests around the rules layer using mocked probe outputs.

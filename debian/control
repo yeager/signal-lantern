@@ -18,14 +18,19 @@ Architecture: all
 Depends:
  ${misc:Depends},
  ${python3:Depends},
- gir1.2-adw-1,
+ gir1.2-adw-1 (>= 1.5),
  gir1.2-gtk-4.0,
  iproute2,
  iputils-ping,
+ librsvg2-common,
  network-manager,
  python3-gi,
  python3-gi-cairo
+Recommends: lm-sensors, udisks2
+Suggests: gnome-shell-extension-appindicator
 Description: GTK 4 system health helper for common Linux desktop problems
  Signal Lantern is a GTK 4 and libadwaita desktop helper that watches
  common Linux network and system problems, explains them in plain language,
- and suggests practical next steps for the user.
+ and suggests practical next steps for the user. It also shows live and
+ historical graphs of load, temperatures, disks and network traffic, and
+ can run from the system tray.

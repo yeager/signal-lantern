@@ -1,0 +1,39 @@
+.mono { font-family: monospace; }
+.frame-box { border: 1px solid alpha(currentColor, 0.25); border-radius: 9px; padding: 16px 14px 12px 14px; }
+.frame-title, .frame-info { background: @window_bg_color; padding: 0 7px; font-family: monospace; }
+.frame-title { font-weight: bold; }
+.frame-info { color: @lantern_dim; font-size: 0.9em; }
+.frame-box.cpu { border-color: @lantern_cpu; }      .frame-title.cpu { color: @lantern_cpu_title; }
+.frame-box.memory { border-color: @lantern_memory; }   .frame-title.memory { color: @lantern_memory_title; }
+.frame-box.disks { border-color: @lantern_disks; }    .frame-title.disks { color: @lantern_disks_title; }
+.frame-box.net { border-color: @lantern_net; }      .frame-title.net { color: @lantern_net_title; }
+.frame-box.heat { border-color: @lantern_heat; }     .frame-title.heat { color: @lantern_heat_title; }
+.frame-box.proc { border-color: @lantern_proc; }     .frame-title.proc { color: @lantern_proc_title; }
+.frame-box.state-ok { border-color: @lantern_ok; }       .frame-title.state-ok { color: @lantern_ok; }
+.frame-box.state-warning { border-color: @lantern_warning; }  .frame-title.state-warning { color: @lantern_warning; }
+.frame-box.state-critical { border-color: @lantern_critical; } .frame-title.state-critical { color: @lantern_critical; }
+.dim { color: @lantern_dim; }
+.small { font-size: 0.88em; }
+.state-mark { font-size: 1.7em; font-weight: bold; }
+.state-mark.state-ok { color: @lantern_ok; }
+.state-mark.state-warning { color: @lantern_warning; }
+.state-mark.state-critical { color: @lantern_critical; }
+.chip { border-radius: 4px; padding: 1px 8px; font-size: 0.88em; font-weight: bold; }
+.chip.state-warning { background: @lantern_warning_bg; color: @lantern_warning; }
+.chip.state-critical { background: @lantern_critical_bg; color: @lantern_critical; }
+.legend-dot { border-radius: 2px; min-width: 10px; min-height: 10px; }
+.processes { background: none; }
+.processes > row { padding: 1px 6px; border-radius: 4px; min-height: 0; }
+.processes > row:nth-child(even) { background: alpha(currentColor, 0.03); }
+.processes > row:hover, .processes > row:focus-visible { background: @lantern_selected; }
+.sort button { padding: 0 9px; min-height: 22px; font-size: 0.85em; }
+flowbox > flowboxchild { padding: 0; background: none; }
+.limit { min-height: 20px; min-width: 62px; padding: 0 6px; font-family: monospace; font-size: 0.85em; }
+.search { min-height: 24px; font-size: 0.88em; }
+.log { padding: 10px; }
+.mini .frame-box { padding: 14px 10px 8px 10px; }
+.status-word { font-weight: bold; }
+.status-word.state-ok { color: @lantern_ok; }
+.status-word.state-warning { color: @lantern_warning; }
+.status-word.state-critical { color: @lantern_critical; }
+.tiny { min-height: 18px; min-width: 18px; padding: 0; }

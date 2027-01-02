@@ -16,6 +16,7 @@ override_dh_auto_install:
 	mkdir -p debian/signal-lantern/usr/share/icons/hicolor/scalable/apps
 	mkdir -p debian/signal-lantern/usr/share/locale
 	cp data/io.github.signallantern.desktop debian/signal-lantern/usr/share/applications/
+	install -Dm644 data/io.github.signallantern.metainfo.xml debian/signal-lantern/usr/share/metainfo/io.github.signallantern.metainfo.xml
 	cp data/io.github.signallantern.svg debian/signal-lantern/usr/share/icons/hicolor/scalable/apps/
 	if [ -d locale ]; then \
 	  find locale -mindepth 2 -maxdepth 2 -type d -name LC_MESSAGES | while read -r msgdir; do \

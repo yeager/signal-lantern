@@ -5,20 +5,23 @@ DOMAIN="signal-lantern"
 POT="$ROOT/locale/$DOMAIN.pot"
 PO_DIR="$ROOT/po"
 
-mkdir -p "$ROOT/locale"
+cd "$ROOT"
+mkdir -p locale
 
 xgettext \
   --from-code=UTF-8 \
   --language=Python \
   --keyword=_ \
   --keyword=N_ \
+  --add-comments=Translators \
+  --keyword=ngettext:1,2 \
+  --package-name="$DOMAIN" \
   --output="$POT" \
-  "$ROOT/src/signallantern/app.py" \
-  "$ROOT/src/signallantern/checks.py"
+  src/signallantern/{app,window,charts,checks,processes,system_page,mini}.py
 
 for po in "$PO_DIR"/*.po; do
   [ -e "$po" ] || continue
-  msgmerge --update --backup=none "$po" "$POT"
+  msgmerge --update --no-fuzzy-matching --backup=none "$po" "$POT"
 done
 
 echo "Updated $POT and merged translations in $PO_DIR"

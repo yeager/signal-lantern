@@ -45,10 +45,20 @@ class I18n:
     def gettext(self, text: str) -> str:
         return self.translator.gettext(text)
 
+    def ngettext(self, singular: str, plural: str, count: int) -> str:
+        return self.translator.ngettext(singular, plural, count)
+
 
 def detect_language() -> str:
-    lang = locale.getlocale()[0] or locale.getdefaultlocale()[0]
-    return lang or "en"
+    lang = locale.getlocale()[0]
+    if lang:
+        return lang
+    # getdefaultlocale() is gone in newer Python versions, so read the variables directly.
+    for variable in ("LC_ALL", "LC_MESSAGES", "LANG"):
+        value = os.environ.get(variable, "").partition(".")[0]
+        if value and value not in {"C", "POSIX"}:
+            return value
+    return "en"
 
 
 def get_i18n(language: str | None = None) -> I18n:
