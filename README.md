@@ -1,8 +1,43 @@
 # Signal Lantern
 
-![Signal Lantern screenshot](assets/signal-lantern-screenshot.png)
+Signal Lantern is a Linux desktop monitor built with GTK 4 and libadwaita.
+Click a spike in a graph to see which programs were using the most CPU or
+memory at the time. The System page brings together disk health, failed
+services, pending updates and battery wear. The interface is available in
+English and Swedish.
 
-Signal Lantern is a GTK 4 + libadwaita app for Linux desktops. It watches common network and system problems, explains them in plain language, and shows what the hardware is doing in a compact view inspired by terminal monitors such as btop.
+![Signal Lantern overview showing resource graphs and running processes](assets/signal-lantern-screenshot.png)
+
+## Install Signal Lantern 0.3.0
+
+Download the package for your distribution and run the matching command
+from the download directory. Signal Lantern requires libadwaita 1.5 or later.
+
+**Debian 13 and Ubuntu 24.04 or later** · [Download the DEB](https://github.com/yeager/signal-lantern/releases/download/v0.3.0/signal-lantern_0.3.0-1_all.deb)
+
+```bash
+sudo apt install ./signal-lantern_0.3.0-1_all.deb
+```
+
+**Fedora 43** · [Download the binary RPM](https://github.com/yeager/signal-lantern/releases/download/v0.3.0/signal-lantern-0.3.0-1.fc43.noarch.rpm)
+
+```bash
+sudo dnf install ./signal-lantern-0.3.0-1.fc43.noarch.rpm
+```
+
+For updates through your package manager, follow the
+[APT repository instructions](https://github.com/yeager/debian-repo#setup)
+or the [RPM repository instructions](https://github.com/yeager/rpm-repo).
+The [release page](https://github.com/yeager/signal-lantern/releases/tag/v0.3.0)
+also includes the source RPM.
+
+## First steps
+
+1. Open **Signal Lantern** from the application menu or run `signal-lantern`.
+2. Leave it running while you work. Open a graph and click a peak to
+   inspect the busiest programs recorded during that period.
+3. Press **Ctrl+M** for the mini window or **Ctrl+F** to search processes.
+   Adjust alert thresholds and history retention in **Preferences**.
 
 ## Monitoring
 
@@ -85,7 +120,7 @@ No measurements are sent anywhere. The network checks ping `1.1.1.1` and `8.8.8.
   - low available memory
   - low disk space
 - Desktop notifications on issue appearance or severity change
-- English source strings with Swedish localization scaffolding and content
+- English and Swedish interface translations
 - Localized `.desktop` entry metadata in Swedish
 - Unique SVG app icon
 - Copy-diagnostics action for advanced troubleshooting
@@ -151,7 +186,13 @@ PYTHONPATH=src python3 -m signallantern
 
 ## Test the code without GTK
 
-Syntax/import smoke test:
+Run the unit tests from the project root.
+
+```bash
+PYTHONPATH=src python3 -m unittest discover -s tests -v
+```
+
+To collect a diagnostic snapshot on the current machine, run the following commands.
 
 ```bash
 PYTHONPATH=src python3 -m compileall src
@@ -196,59 +237,28 @@ Turn it on in Preferences. The app then starts minimized, without opening its wi
 
 So Signal Lantern starts automatically after login on GNOME-compatible desktops.
 
-## Native package builds
+## Build native packages
 
-Debian/Ubuntu:
+Install the build dependencies listed in [debian/control](debian/control)
+or the [RPM spec](packaging/signal-lantern.spec) first. The
+[release workflow](.github/workflows/release.yml) lists the tools used in CI.
 
-```bash
-chmod +x scripts/build-deb.sh
-./scripts/build-deb.sh
-```
+| Target | Command | Output directory |
+| --- | --- | --- |
+| Debian or Ubuntu | `./scripts/build-deb.sh` | Parent of the checkout |
+| Fedora | `./scripts/build-rpm.sh` | `~/rpmbuild/RPMS/noarch/` and `~/rpmbuild/SRPMS/` |
+| Local application bundle | `./scripts/package.sh` | `dist/` |
 
-Fedora/RHEL-style RPM:
-
-```bash
-chmod +x scripts/build-rpm.sh
-./scripts/build-rpm.sh
-```
-
-## Simple packaging helper
-
-```bash
-chmod +x scripts/package.sh
-./scripts/package.sh
-```
-
-This creates `dist/signal-lantern-appdir.tar.gz`, a lightweight appdir-style bundle containing the launcher, icon, and desktop file.
-
-## Build a .deb (Ubuntu / Debian)
-
-```bash
-./scripts/build-deb.sh
-```
-
-This installs build dependencies, compiles translations, and runs `dpkg-buildpackage`. The resulting `.deb` lands in the parent directory. Install it with:
-
-```bash
-sudo dpkg -i ../signal-lantern_0.3.0-1_all.deb
-sudo apt-get install -f   # resolve any missing deps
-```
-
-## Build an .rpm (Fedora)
-
-```bash
-./scripts/build-rpm.sh
-```
-
-This installs build dependencies, creates a source tarball from `git archive`, and runs `rpmbuild`. The resulting `.rpm` lands under `~/rpmbuild/RPMS/noarch/`. Install it with:
-
-```bash
-sudo dnf install ~/rpmbuild/RPMS/noarch/signal-lantern-0.3.0-1.*.noarch.rpm
-```
+The RPM helper copies the working tree with rsync. Use a clean checkout
+to keep local files out of the source archive.
 
 ## Flatpak
 
-`packaging/flatpak/io.github.yeager.signal-lantern.yml` builds a Flatpak. The sandbox hides other programs, services and package updates, so those parts are limited. The manifest has not been test-built yet.
+Signal Lantern is not currently published on Flathub. The
+[development manifest](packaging/flatpak/io.github.yeager.signal-lantern.yml)
+uses a local source directory. The sandbox limits visibility into other
+processes, system services and pending updates. Use a native package for
+the full set of host diagnostics.
 
 ## Accessibility
 
