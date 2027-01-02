@@ -17,7 +17,7 @@ class HealthEngineTests(unittest.TestCase):
             with self.subTest(state=state):
                 def command(args, timeout=3):
                     return state if "STATE" in args else None
-                with patch.object(self.engine, "_command", side_effect=command):
+                with patch.object(self.engine, "_default_route", return_value=(None, None)), patch.object(self.engine, "_command", side_effect=command):
                     self.assertEqual(self.engine._network_state()["connected"], expected)
 
     def test_pactl_failure_does_not_crash(self):
