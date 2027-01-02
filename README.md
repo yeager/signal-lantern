@@ -260,6 +260,25 @@ uses a local source directory. The sandbox limits visibility into other
 processes, system services and pending updates. Use a native package for
 the full set of host diagnostics.
 
+### Local GNOME 51 build
+
+With the Flathub remote configured for your user account, run these
+commands from the project root.
+
+```bash
+flatpak install --user flathub org.flatpak.Builder org.gnome.Platform//51 org.gnome.Sdk//51
+./scripts/build-flatpak.sh
+```
+
+The helper checks the development manifest, builds from the checkout,
+mirrors the screenshot into the local OSTree repository and checks the
+exported metadata. It needs network access to fetch the screenshot.
+The media URLs follow the Flathub layout for linting. Nothing is uploaded.
+
+The bundle is written to
+`~/.cache/signal-lantern/flatpak/io.github.yeager.signal-lantern.flatpak`
+by default. The script respects `XDG_CACHE_HOME`.
+
 ## Accessibility
 
 The current UI now includes a first-pass a11y layer:
